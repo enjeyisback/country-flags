@@ -1,0 +1,2234 @@
+{
+  "AD": {
+    "region": "Europe",
+    "alpha3": "AND",
+    "capital": "Andorra la Vella",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "AE": {
+    "region": "Asia",
+    "alpha3": "ARE",
+    "capital": "Abu Dhabi",
+    "aliases": [
+      "UAE",
+      "Emirates"
+    ],
+    "lookalikes": []
+  },
+  "AF": {
+    "region": "Asia",
+    "alpha3": "AFG",
+    "capital": "Kabul",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "AG": {
+    "region": "Americas",
+    "alpha3": "ATG",
+    "capital": "St. John's",
+    "aliases": [
+      "Antigua"
+    ],
+    "lookalikes": []
+  },
+  "AI": {
+    "region": "Americas",
+    "alpha3": "AIA",
+    "capital": "The Valley",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "AL": {
+    "region": "Europe",
+    "alpha3": "ALB",
+    "capital": "Tirana",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "AM": {
+    "region": "Asia",
+    "alpha3": "ARM",
+    "capital": "Yerevan",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "AO": {
+    "region": "Africa",
+    "alpha3": "AGO",
+    "capital": "Luanda",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "AQ": {
+    "region": "Antarctica",
+    "alpha3": "ATA",
+    "capital": "",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "AR": {
+    "region": "Americas",
+    "alpha3": "ARG",
+    "capital": "Buenos Aires",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "AS": {
+    "region": "Oceania",
+    "alpha3": "ASM",
+    "capital": "Pago Pago",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "AT": {
+    "region": "Europe",
+    "alpha3": "AUT",
+    "capital": "Vienna",
+    "aliases": [],
+    "lookalikes": [
+      {
+        "code": "LV",
+        "note": "Latvia's red is darker and its white stripe narrower."
+      }
+    ]
+  },
+  "AU": {
+    "region": "Oceania",
+    "alpha3": "AUS",
+    "capital": "Canberra",
+    "aliases": [],
+    "lookalikes": [
+      {
+        "code": "NZ",
+        "note": "New Zealand has four red stars; Australia has six white ones."
+      }
+    ]
+  },
+  "AW": {
+    "region": "Americas",
+    "alpha3": "ABW",
+    "capital": "Oranjestad",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "AX": {
+    "region": "Europe",
+    "alpha3": "ALA",
+    "capital": "Mariehamn",
+    "aliases": [
+      "Aland"
+    ],
+    "lookalikes": []
+  },
+  "AZ": {
+    "region": "Asia",
+    "alpha3": "AZE",
+    "capital": "Baku",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "BA": {
+    "region": "Europe",
+    "alpha3": "BIH",
+    "capital": "Sarajevo",
+    "aliases": [
+      "Bosnia"
+    ],
+    "lookalikes": []
+  },
+  "BB": {
+    "region": "Americas",
+    "alpha3": "BRB",
+    "capital": "Bridgetown",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "BD": {
+    "region": "Asia",
+    "alpha3": "BGD",
+    "capital": "Dhaka",
+    "aliases": [],
+    "lookalikes": [
+      {
+        "code": "JP",
+        "note": "Bangladesh is a red disc on green, set towards the pole."
+      }
+    ]
+  },
+  "BE": {
+    "region": "Europe",
+    "alpha3": "BEL",
+    "capital": "Brussels",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "BF": {
+    "region": "Africa",
+    "alpha3": "BFA",
+    "capital": "Ouagadougou",
+    "aliases": [
+      "Upper Volta"
+    ],
+    "lookalikes": []
+  },
+  "BG": {
+    "region": "Europe",
+    "alpha3": "BGR",
+    "capital": "Sofia",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "BH": {
+    "region": "Asia",
+    "alpha3": "BHR",
+    "capital": "Manama",
+    "aliases": [],
+    "lookalikes": [
+      {
+        "code": "QA",
+        "note": "Qatar is maroon with nine points; Bahrain is red with five."
+      }
+    ]
+  },
+  "BI": {
+    "region": "Africa",
+    "alpha3": "BDI",
+    "capital": "Gitega",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "BJ": {
+    "region": "Africa",
+    "alpha3": "BEN",
+    "capital": "Porto-Novo",
+    "aliases": [
+      "Dahomey"
+    ],
+    "lookalikes": []
+  },
+  "BL": {
+    "region": "Americas",
+    "alpha3": "BLM",
+    "capital": "Gustavia",
+    "aliases": [
+      "St Barts",
+      "Saint Barthelemy"
+    ],
+    "lookalikes": []
+  },
+  "BM": {
+    "region": "Americas",
+    "alpha3": "BMU",
+    "capital": "Hamilton",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "BN": {
+    "region": "Asia",
+    "alpha3": "BRN",
+    "capital": "Bandar Seri Begawan",
+    "aliases": [
+      "Brunei"
+    ],
+    "lookalikes": []
+  },
+  "BO": {
+    "region": "Americas",
+    "alpha3": "BOL",
+    "capital": "Sucre",
+    "aliases": [
+      "Bolivia"
+    ],
+    "lookalikes": []
+  },
+  "BQ": {
+    "region": "Americas",
+    "alpha3": "BES",
+    "capital": "Kralendijk",
+    "aliases": [
+      "Bonaire",
+      "Sint Eustatius",
+      "Saba"
+    ],
+    "lookalikes": []
+  },
+  "BR": {
+    "region": "Americas",
+    "alpha3": "BRA",
+    "capital": "Brasília",
+    "aliases": [
+      "Brasil"
+    ],
+    "lookalikes": []
+  },
+  "BS": {
+    "region": "Americas",
+    "alpha3": "BHS",
+    "capital": "Nassau",
+    "aliases": [
+      "The Bahamas"
+    ],
+    "lookalikes": []
+  },
+  "BT": {
+    "region": "Asia",
+    "alpha3": "BTN",
+    "capital": "Thimphu",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "BV": {
+    "region": "Antarctica",
+    "alpha3": "BVT",
+    "capital": "",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "BW": {
+    "region": "Africa",
+    "alpha3": "BWA",
+    "capital": "Gaborone",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "BY": {
+    "region": "Europe",
+    "alpha3": "BLR",
+    "capital": "Minsk",
+    "aliases": [
+      "Belarus",
+      "Byelorussia"
+    ],
+    "lookalikes": []
+  },
+  "BZ": {
+    "region": "Americas",
+    "alpha3": "BLZ",
+    "capital": "Belmopan",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "CA": {
+    "region": "Americas",
+    "alpha3": "CAN",
+    "capital": "Ottawa",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "CC": {
+    "region": "Oceania",
+    "alpha3": "CCK",
+    "capital": "West Island",
+    "aliases": [
+      "Keeling Islands"
+    ],
+    "lookalikes": []
+  },
+  "CD": {
+    "region": "Africa",
+    "alpha3": "COD",
+    "capital": "Kinshasa",
+    "aliases": [
+      "DR Congo",
+      "DRC",
+      "Congo-Kinshasa",
+      "Zaire"
+    ],
+    "lookalikes": []
+  },
+  "CF": {
+    "region": "Africa",
+    "alpha3": "CAF",
+    "capital": "Bangui",
+    "aliases": [
+      "CAR"
+    ],
+    "lookalikes": []
+  },
+  "CG": {
+    "region": "Africa",
+    "alpha3": "COG",
+    "capital": "Brazzaville",
+    "aliases": [
+      "Congo-Brazzaville"
+    ],
+    "lookalikes": []
+  },
+  "CH": {
+    "region": "Europe",
+    "alpha3": "CHE",
+    "capital": "Bern",
+    "aliases": [
+      "Swiss",
+      "Suisse",
+      "Schweiz"
+    ],
+    "lookalikes": []
+  },
+  "CI": {
+    "region": "Africa",
+    "alpha3": "CIV",
+    "capital": "Yamoussoukro",
+    "aliases": [
+      "Ivory Coast"
+    ],
+    "lookalikes": [
+      {
+        "code": "IE",
+        "note": "Ireland has green at the pole side; Côte d'Ivoire has orange there."
+      }
+    ]
+  },
+  "CK": {
+    "region": "Oceania",
+    "alpha3": "COK",
+    "capital": "Avarua",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "CL": {
+    "region": "Americas",
+    "alpha3": "CHL",
+    "capital": "Santiago",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "CM": {
+    "region": "Africa",
+    "alpha3": "CMR",
+    "capital": "Yaoundé",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "CN": {
+    "region": "Asia",
+    "alpha3": "CHN",
+    "capital": "Beijing",
+    "aliases": [
+      "PRC"
+    ],
+    "lookalikes": []
+  },
+  "CO": {
+    "region": "Americas",
+    "alpha3": "COL",
+    "capital": "Bogotá",
+    "aliases": [],
+    "lookalikes": [
+      {
+        "code": "EC",
+        "note": "Ecuador has a coat of arms in the middle; Colombia has none."
+      }
+    ]
+  },
+  "CR": {
+    "region": "Americas",
+    "alpha3": "CRI",
+    "capital": "San José",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "CU": {
+    "region": "Americas",
+    "alpha3": "CUB",
+    "capital": "Havana",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "CV": {
+    "region": "Africa",
+    "alpha3": "CPV",
+    "capital": "Praia",
+    "aliases": [
+      "Cabo Verde"
+    ],
+    "lookalikes": []
+  },
+  "CW": {
+    "region": "Americas",
+    "alpha3": "CUW",
+    "capital": "Willemstad",
+    "aliases": [
+      "Curacao"
+    ],
+    "lookalikes": []
+  },
+  "CX": {
+    "region": "Oceania",
+    "alpha3": "CXR",
+    "capital": "Flying Fish Cove",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "CY": {
+    "region": "Europe",
+    "alpha3": "CYP",
+    "capital": "Nicosia",
+    "aliases": [],
+    "lookalikes": [
+      {
+        "code": "XK",
+        "note": "Cyprus is white with a copper map; Kosovo is blue with a gold map."
+      }
+    ]
+  },
+  "CZ": {
+    "region": "Europe",
+    "alpha3": "CZE",
+    "capital": "Prague",
+    "aliases": [
+      "Czechia"
+    ],
+    "lookalikes": []
+  },
+  "DE": {
+    "region": "Europe",
+    "alpha3": "DEU",
+    "capital": "Berlin",
+    "aliases": [
+      "Deutschland"
+    ],
+    "lookalikes": []
+  },
+  "DJ": {
+    "region": "Africa",
+    "alpha3": "DJI",
+    "capital": "Djibouti",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "DK": {
+    "region": "Europe",
+    "alpha3": "DNK",
+    "capital": "Copenhagen",
+    "aliases": [
+      "Danmark"
+    ],
+    "lookalikes": []
+  },
+  "DM": {
+    "region": "Americas",
+    "alpha3": "DMA",
+    "capital": "Roseau",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "DO": {
+    "region": "Americas",
+    "alpha3": "DOM",
+    "capital": "Santo Domingo",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "DZ": {
+    "region": "Africa",
+    "alpha3": "DZA",
+    "capital": "Algiers",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "EC": {
+    "region": "Americas",
+    "alpha3": "ECU",
+    "capital": "Quito",
+    "aliases": [],
+    "lookalikes": [
+      {
+        "code": "CO",
+        "note": "Ecuador has a coat of arms in the middle; Colombia has none."
+      }
+    ]
+  },
+  "EE": {
+    "region": "Europe",
+    "alpha3": "EST",
+    "capital": "Tallinn",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "EG": {
+    "region": "Africa",
+    "alpha3": "EGY",
+    "capital": "Cairo",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "EH": {
+    "region": "Africa",
+    "alpha3": "ESH",
+    "capital": "Laayoune",
+    "aliases": [
+      "Sahrawi"
+    ],
+    "lookalikes": []
+  },
+  "ER": {
+    "region": "Africa",
+    "alpha3": "ERI",
+    "capital": "Asmara",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "ES": {
+    "region": "Europe",
+    "alpha3": "ESP",
+    "capital": "Madrid",
+    "aliases": [
+      "España",
+      "Espana"
+    ],
+    "lookalikes": []
+  },
+  "ET": {
+    "region": "Africa",
+    "alpha3": "ETH",
+    "capital": "Addis Ababa",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "EU": {
+    "region": "Europe",
+    "alpha3": "",
+    "capital": "",
+    "aliases": [
+      "European Union"
+    ],
+    "lookalikes": []
+  },
+  "FI": {
+    "region": "Europe",
+    "alpha3": "FIN",
+    "capital": "Helsinki",
+    "aliases": [
+      "Suomi"
+    ],
+    "lookalikes": []
+  },
+  "FJ": {
+    "region": "Oceania",
+    "alpha3": "FJI",
+    "capital": "Suva",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "FK": {
+    "region": "Americas",
+    "alpha3": "FLK",
+    "capital": "Stanley",
+    "aliases": [
+      "Malvinas"
+    ],
+    "lookalikes": []
+  },
+  "FM": {
+    "region": "Oceania",
+    "alpha3": "FSM",
+    "capital": "Palikir",
+    "aliases": [
+      "Micronesia"
+    ],
+    "lookalikes": []
+  },
+  "FO": {
+    "region": "Europe",
+    "alpha3": "FRO",
+    "capital": "Tórshavn",
+    "aliases": [
+      "Faroes"
+    ],
+    "lookalikes": []
+  },
+  "FR": {
+    "region": "Europe",
+    "alpha3": "FRA",
+    "capital": "Paris",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "GA": {
+    "region": "Africa",
+    "alpha3": "GAB",
+    "capital": "Libreville",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "GB-ENG": {
+    "region": "Europe",
+    "alpha3": "",
+    "capital": "",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "GB-NIR": {
+    "region": "Europe",
+    "alpha3": "",
+    "capital": "",
+    "aliases": [
+      "Ulster"
+    ],
+    "lookalikes": []
+  },
+  "GB-SCT": {
+    "region": "Europe",
+    "alpha3": "",
+    "capital": "",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "GB-WLS": {
+    "region": "Europe",
+    "alpha3": "",
+    "capital": "",
+    "aliases": [
+      "Cymru"
+    ],
+    "lookalikes": []
+  },
+  "GB": {
+    "region": "Europe",
+    "alpha3": "GBR",
+    "capital": "London",
+    "aliases": [
+      "UK",
+      "Britain",
+      "Great Britain"
+    ],
+    "lookalikes": []
+  },
+  "GD": {
+    "region": "Americas",
+    "alpha3": "GRD",
+    "capital": "St. George's",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "GE": {
+    "region": "Asia",
+    "alpha3": "GEO",
+    "capital": "Tbilisi",
+    "aliases": [
+      "Sakartvelo"
+    ],
+    "lookalikes": []
+  },
+  "GF": {
+    "region": "Americas",
+    "alpha3": "GUF",
+    "capital": "Cayenne",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "GG": {
+    "region": "Europe",
+    "alpha3": "GGY",
+    "capital": "St Peter Port",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "GH": {
+    "region": "Africa",
+    "alpha3": "GHA",
+    "capital": "Accra",
+    "aliases": [
+      "Gold Coast"
+    ],
+    "lookalikes": []
+  },
+  "GI": {
+    "region": "Europe",
+    "alpha3": "GIB",
+    "capital": "Gibraltar",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "GL": {
+    "region": "Americas",
+    "alpha3": "GRL",
+    "capital": "Nuuk",
+    "aliases": [
+      "Kalaallit Nunaat"
+    ],
+    "lookalikes": []
+  },
+  "GM": {
+    "region": "Africa",
+    "alpha3": "GMB",
+    "capital": "Banjul",
+    "aliases": [
+      "The Gambia"
+    ],
+    "lookalikes": []
+  },
+  "GN": {
+    "region": "Africa",
+    "alpha3": "GIN",
+    "capital": "Conakry",
+    "aliases": [],
+    "lookalikes": [
+      {
+        "code": "ML",
+        "note": "Guinea runs red, yellow, green from the pole; Mali runs green, yellow, red."
+      }
+    ]
+  },
+  "GP": {
+    "region": "Americas",
+    "alpha3": "GLP",
+    "capital": "Basse-Terre",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "GQ": {
+    "region": "Africa",
+    "alpha3": "GNQ",
+    "capital": "Malabo",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "GR": {
+    "region": "Europe",
+    "alpha3": "GRC",
+    "capital": "Athens",
+    "aliases": [
+      "Hellas"
+    ],
+    "lookalikes": []
+  },
+  "GS": {
+    "region": "Antarctica",
+    "alpha3": "SGS",
+    "capital": "King Edward Point",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "GT": {
+    "region": "Americas",
+    "alpha3": "GTM",
+    "capital": "Guatemala City",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "GU": {
+    "region": "Oceania",
+    "alpha3": "GUM",
+    "capital": "Hagåtña",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "GW": {
+    "region": "Africa",
+    "alpha3": "GNB",
+    "capital": "Bissau",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "GY": {
+    "region": "Americas",
+    "alpha3": "GUY",
+    "capital": "Georgetown",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "HK": {
+    "region": "Asia",
+    "alpha3": "HKG",
+    "capital": "",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "HM": {
+    "region": "Antarctica",
+    "alpha3": "HMD",
+    "capital": "",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "HN": {
+    "region": "Americas",
+    "alpha3": "HND",
+    "capital": "Tegucigalpa",
+    "aliases": [],
+    "lookalikes": [
+      {
+        "code": "NI",
+        "note": "Honduras has five blue stars; Nicaragua has a coat of arms."
+      }
+    ]
+  },
+  "HR": {
+    "region": "Europe",
+    "alpha3": "HRV",
+    "capital": "Zagreb",
+    "aliases": [
+      "Hrvatska"
+    ],
+    "lookalikes": []
+  },
+  "HT": {
+    "region": "Americas",
+    "alpha3": "HTI",
+    "capital": "Port-au-Prince",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "HU": {
+    "region": "Europe",
+    "alpha3": "HUN",
+    "capital": "Budapest",
+    "aliases": [
+      "Magyarország"
+    ],
+    "lookalikes": []
+  },
+  "ID": {
+    "region": "Asia",
+    "alpha3": "IDN",
+    "capital": "Jakarta",
+    "aliases": [],
+    "lookalikes": [
+      {
+        "code": "MC",
+        "note": "Same red over white. Indonesia is 2:3, Monaco 4:5."
+      },
+      {
+        "code": "PL",
+        "note": "Poland is the reverse: white over red."
+      }
+    ]
+  },
+  "IE": {
+    "region": "Europe",
+    "alpha3": "IRL",
+    "capital": "Dublin",
+    "aliases": [
+      "Éire",
+      "Eire"
+    ],
+    "lookalikes": [
+      {
+        "code": "CI",
+        "note": "Ireland has green at the pole side; Côte d'Ivoire has orange there."
+      }
+    ]
+  },
+  "IL": {
+    "region": "Asia",
+    "alpha3": "ISR",
+    "capital": "Jerusalem",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "IM": {
+    "region": "Europe",
+    "alpha3": "IMN",
+    "capital": "Douglas",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "IN": {
+    "region": "Asia",
+    "alpha3": "IND",
+    "capital": "New Delhi",
+    "aliases": [
+      "Bharat",
+      "Hindustan"
+    ],
+    "lookalikes": [
+      {
+        "code": "NE",
+        "note": "Niger has an orange disc and is nearly square; India has a blue wheel."
+      }
+    ]
+  },
+  "IO": {
+    "region": "Africa",
+    "alpha3": "IOT",
+    "capital": "Diego Garcia",
+    "aliases": [
+      "Chagos Islands"
+    ],
+    "lookalikes": []
+  },
+  "IQ": {
+    "region": "Asia",
+    "alpha3": "IRQ",
+    "capital": "Baghdad",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "IR": {
+    "region": "Asia",
+    "alpha3": "IRN",
+    "capital": "Tehran",
+    "aliases": [
+      "Persia"
+    ],
+    "lookalikes": []
+  },
+  "IS": {
+    "region": "Europe",
+    "alpha3": "ISL",
+    "capital": "Reykjavík",
+    "aliases": [
+      "Ísland"
+    ],
+    "lookalikes": [
+      {
+        "code": "NO",
+        "note": "Norway is a red field with a blue cross; Iceland is blue with a red cross."
+      }
+    ]
+  },
+  "IT": {
+    "region": "Europe",
+    "alpha3": "ITA",
+    "capital": "Rome",
+    "aliases": [
+      "Italia"
+    ],
+    "lookalikes": [
+      {
+        "code": "MX",
+        "note": "Mexico has its coat of arms in the middle."
+      }
+    ]
+  },
+  "JE": {
+    "region": "Europe",
+    "alpha3": "JEY",
+    "capital": "St Helier",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "JM": {
+    "region": "Americas",
+    "alpha3": "JAM",
+    "capital": "Kingston",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "JO": {
+    "region": "Asia",
+    "alpha3": "JOR",
+    "capital": "Amman",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "JP": {
+    "region": "Asia",
+    "alpha3": "JPN",
+    "capital": "Tokyo",
+    "aliases": [
+      "Nippon",
+      "Nihon"
+    ],
+    "lookalikes": [
+      {
+        "code": "BD",
+        "note": "Bangladesh is a red disc on green, set towards the pole."
+      }
+    ]
+  },
+  "KE": {
+    "region": "Africa",
+    "alpha3": "KEN",
+    "capital": "Nairobi",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "KG": {
+    "region": "Asia",
+    "alpha3": "KGZ",
+    "capital": "Bishkek",
+    "aliases": [
+      "Kirghizia"
+    ],
+    "lookalikes": []
+  },
+  "KH": {
+    "region": "Asia",
+    "alpha3": "KHM",
+    "capital": "Phnom Penh",
+    "aliases": [
+      "Kampuchea"
+    ],
+    "lookalikes": []
+  },
+  "KI": {
+    "region": "Oceania",
+    "alpha3": "KIR",
+    "capital": "South Tarawa",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "KM": {
+    "region": "Africa",
+    "alpha3": "COM",
+    "capital": "Moroni",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "KN": {
+    "region": "Americas",
+    "alpha3": "KNA",
+    "capital": "Basseterre",
+    "aliases": [
+      "St Kitts"
+    ],
+    "lookalikes": []
+  },
+  "KP": {
+    "region": "Asia",
+    "alpha3": "PRK",
+    "capital": "Pyongyang",
+    "aliases": [
+      "North Korea",
+      "DPRK"
+    ],
+    "lookalikes": []
+  },
+  "KR": {
+    "region": "Asia",
+    "alpha3": "KOR",
+    "capital": "Seoul",
+    "aliases": [
+      "South Korea"
+    ],
+    "lookalikes": []
+  },
+  "KW": {
+    "region": "Asia",
+    "alpha3": "KWT",
+    "capital": "Kuwait City",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "KY": {
+    "region": "Americas",
+    "alpha3": "CYM",
+    "capital": "George Town",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "KZ": {
+    "region": "Asia",
+    "alpha3": "KAZ",
+    "capital": "Astana",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "LA": {
+    "region": "Asia",
+    "alpha3": "LAO",
+    "capital": "Vientiane",
+    "aliases": [
+      "Laos"
+    ],
+    "lookalikes": []
+  },
+  "LB": {
+    "region": "Asia",
+    "alpha3": "LBN",
+    "capital": "Beirut",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "LC": {
+    "region": "Americas",
+    "alpha3": "LCA",
+    "capital": "Castries",
+    "aliases": [
+      "St Lucia"
+    ],
+    "lookalikes": []
+  },
+  "LI": {
+    "region": "Europe",
+    "alpha3": "LIE",
+    "capital": "Vaduz",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "LK": {
+    "region": "Asia",
+    "alpha3": "LKA",
+    "capital": "Sri Jayawardenepura Kotte",
+    "aliases": [
+      "Ceylon"
+    ],
+    "lookalikes": []
+  },
+  "LR": {
+    "region": "Africa",
+    "alpha3": "LBR",
+    "capital": "Monrovia",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "LS": {
+    "region": "Africa",
+    "alpha3": "LSO",
+    "capital": "Maseru",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "LT": {
+    "region": "Europe",
+    "alpha3": "LTU",
+    "capital": "Vilnius",
+    "aliases": [
+      "Lietuva"
+    ],
+    "lookalikes": []
+  },
+  "LU": {
+    "region": "Europe",
+    "alpha3": "LUX",
+    "capital": "Luxembourg",
+    "aliases": [],
+    "lookalikes": [
+      {
+        "code": "NL",
+        "note": "Luxembourg's blue is lighter and its flag is longer."
+      }
+    ]
+  },
+  "LV": {
+    "region": "Europe",
+    "alpha3": "LVA",
+    "capital": "Riga",
+    "aliases": [
+      "Latvija"
+    ],
+    "lookalikes": [
+      {
+        "code": "AT",
+        "note": "Latvia's red is darker and its white stripe narrower."
+      }
+    ]
+  },
+  "LY": {
+    "region": "Africa",
+    "alpha3": "LBY",
+    "capital": "Tripoli",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "MA": {
+    "region": "Africa",
+    "alpha3": "MAR",
+    "capital": "Rabat",
+    "aliases": [
+      "Maroc"
+    ],
+    "lookalikes": []
+  },
+  "MC": {
+    "region": "Europe",
+    "alpha3": "MCO",
+    "capital": "Monaco",
+    "aliases": [],
+    "lookalikes": [
+      {
+        "code": "ID",
+        "note": "Same red over white. Indonesia is 2:3, Monaco 4:5."
+      },
+      {
+        "code": "PL",
+        "note": "Poland is the reverse: white over red."
+      }
+    ]
+  },
+  "MD": {
+    "region": "Europe",
+    "alpha3": "MDA",
+    "capital": "Chișinău",
+    "aliases": [
+      "Moldova"
+    ],
+    "lookalikes": []
+  },
+  "ME": {
+    "region": "Europe",
+    "alpha3": "MNE",
+    "capital": "Podgorica",
+    "aliases": [
+      "Crna Gora"
+    ],
+    "lookalikes": []
+  },
+  "MF": {
+    "region": "Americas",
+    "alpha3": "MAF",
+    "capital": "Marigot",
+    "aliases": [
+      "St Martin"
+    ],
+    "lookalikes": []
+  },
+  "MG": {
+    "region": "Africa",
+    "alpha3": "MDG",
+    "capital": "Antananarivo",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "MH": {
+    "region": "Oceania",
+    "alpha3": "MHL",
+    "capital": "Majuro",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "MK": {
+    "region": "Europe",
+    "alpha3": "MKD",
+    "capital": "Skopje",
+    "aliases": [
+      "Macedonia"
+    ],
+    "lookalikes": []
+  },
+  "ML": {
+    "region": "Africa",
+    "alpha3": "MLI",
+    "capital": "Bamako",
+    "aliases": [],
+    "lookalikes": [
+      {
+        "code": "SN",
+        "note": "Senegal has a green star in the middle."
+      },
+      {
+        "code": "GN",
+        "note": "Guinea runs red, yellow, green from the pole; Mali runs green, yellow, red."
+      }
+    ]
+  },
+  "MM": {
+    "region": "Asia",
+    "alpha3": "MMR",
+    "capital": "Naypyidaw",
+    "aliases": [
+      "Burma"
+    ],
+    "lookalikes": []
+  },
+  "MN": {
+    "region": "Asia",
+    "alpha3": "MNG",
+    "capital": "Ulaanbaatar",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "MO": {
+    "region": "Asia",
+    "alpha3": "MAC",
+    "capital": "",
+    "aliases": [
+      "Macau"
+    ],
+    "lookalikes": []
+  },
+  "MP": {
+    "region": "Oceania",
+    "alpha3": "MNP",
+    "capital": "Saipan",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "MQ": {
+    "region": "Americas",
+    "alpha3": "MTQ",
+    "capital": "Fort-de-France",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "MR": {
+    "region": "Africa",
+    "alpha3": "MRT",
+    "capital": "Nouakchott",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "MS": {
+    "region": "Americas",
+    "alpha3": "MSR",
+    "capital": "Brades",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "MT": {
+    "region": "Europe",
+    "alpha3": "MLT",
+    "capital": "Valletta",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "MU": {
+    "region": "Africa",
+    "alpha3": "MUS",
+    "capital": "Port Louis",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "MV": {
+    "region": "Asia",
+    "alpha3": "MDV",
+    "capital": "Malé",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "MW": {
+    "region": "Africa",
+    "alpha3": "MWI",
+    "capital": "Lilongwe",
+    "aliases": [
+      "Nyasaland"
+    ],
+    "lookalikes": []
+  },
+  "MX": {
+    "region": "Americas",
+    "alpha3": "MEX",
+    "capital": "Mexico City",
+    "aliases": [
+      "México"
+    ],
+    "lookalikes": [
+      {
+        "code": "IT",
+        "note": "Mexico has its coat of arms in the middle."
+      }
+    ]
+  },
+  "MY": {
+    "region": "Asia",
+    "alpha3": "MYS",
+    "capital": "Kuala Lumpur",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "MZ": {
+    "region": "Africa",
+    "alpha3": "MOZ",
+    "capital": "Maputo",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "NA": {
+    "region": "Africa",
+    "alpha3": "NAM",
+    "capital": "Windhoek",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "NC": {
+    "region": "Oceania",
+    "alpha3": "NCL",
+    "capital": "Nouméa",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "NE": {
+    "region": "Africa",
+    "alpha3": "NER",
+    "capital": "Niamey",
+    "aliases": [],
+    "lookalikes": [
+      {
+        "code": "IN",
+        "note": "Niger has an orange disc and is nearly square; India has a blue wheel."
+      }
+    ]
+  },
+  "NF": {
+    "region": "Oceania",
+    "alpha3": "NFK",
+    "capital": "Kingston",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "NG": {
+    "region": "Africa",
+    "alpha3": "NGA",
+    "capital": "Abuja",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "NI": {
+    "region": "Americas",
+    "alpha3": "NIC",
+    "capital": "Managua",
+    "aliases": [],
+    "lookalikes": [
+      {
+        "code": "HN",
+        "note": "Honduras has five blue stars; Nicaragua has a coat of arms."
+      }
+    ]
+  },
+  "NL": {
+    "region": "Europe",
+    "alpha3": "NLD",
+    "capital": "Amsterdam",
+    "aliases": [
+      "Holland",
+      "Nederland"
+    ],
+    "lookalikes": [
+      {
+        "code": "LU",
+        "note": "Luxembourg's blue is lighter and its flag is longer."
+      }
+    ]
+  },
+  "NO": {
+    "region": "Europe",
+    "alpha3": "NOR",
+    "capital": "Oslo",
+    "aliases": [
+      "Norge"
+    ],
+    "lookalikes": [
+      {
+        "code": "IS",
+        "note": "Norway is a red field with a blue cross; Iceland is blue with a red cross."
+      }
+    ]
+  },
+  "NP": {
+    "region": "Asia",
+    "alpha3": "NPL",
+    "capital": "Kathmandu",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "NR": {
+    "region": "Oceania",
+    "alpha3": "NRU",
+    "capital": "Yaren",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "NU": {
+    "region": "Oceania",
+    "alpha3": "NIU",
+    "capital": "Alofi",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "NZ": {
+    "region": "Oceania",
+    "alpha3": "NZL",
+    "capital": "Wellington",
+    "aliases": [
+      "Aotearoa"
+    ],
+    "lookalikes": [
+      {
+        "code": "AU",
+        "note": "New Zealand has four red stars; Australia has six white ones."
+      }
+    ]
+  },
+  "OM": {
+    "region": "Asia",
+    "alpha3": "OMN",
+    "capital": "Muscat",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "PA": {
+    "region": "Americas",
+    "alpha3": "PAN",
+    "capital": "Panama City",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "PE": {
+    "region": "Americas",
+    "alpha3": "PER",
+    "capital": "Lima",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "PF": {
+    "region": "Oceania",
+    "alpha3": "PYF",
+    "capital": "Papeete",
+    "aliases": [
+      "Tahiti"
+    ],
+    "lookalikes": []
+  },
+  "PG": {
+    "region": "Oceania",
+    "alpha3": "PNG",
+    "capital": "Port Moresby",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "PH": {
+    "region": "Asia",
+    "alpha3": "PHL",
+    "capital": "Manila",
+    "aliases": [
+      "Pilipinas"
+    ],
+    "lookalikes": []
+  },
+  "PK": {
+    "region": "Asia",
+    "alpha3": "PAK",
+    "capital": "Islamabad",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "PL": {
+    "region": "Europe",
+    "alpha3": "POL",
+    "capital": "Warsaw",
+    "aliases": [
+      "Polska"
+    ],
+    "lookalikes": [
+      {
+        "code": "ID",
+        "note": "Poland is the reverse: white over red."
+      },
+      {
+        "code": "MC",
+        "note": "Poland is the reverse: white over red."
+      }
+    ]
+  },
+  "PM": {
+    "region": "Americas",
+    "alpha3": "SPM",
+    "capital": "Saint-Pierre",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "PN": {
+    "region": "Oceania",
+    "alpha3": "PCN",
+    "capital": "Adamstown",
+    "aliases": [
+      "Pitcairn Islands"
+    ],
+    "lookalikes": []
+  },
+  "PR": {
+    "region": "Americas",
+    "alpha3": "PRI",
+    "capital": "San Juan",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "PS": {
+    "region": "Asia",
+    "alpha3": "PSE",
+    "capital": "Ramallah",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "PT": {
+    "region": "Europe",
+    "alpha3": "PRT",
+    "capital": "Lisbon",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "PW": {
+    "region": "Oceania",
+    "alpha3": "PLW",
+    "capital": "Ngerulmud",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "PY": {
+    "region": "Americas",
+    "alpha3": "PRY",
+    "capital": "Asunción",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "QA": {
+    "region": "Asia",
+    "alpha3": "QAT",
+    "capital": "Doha",
+    "aliases": [],
+    "lookalikes": [
+      {
+        "code": "BH",
+        "note": "Qatar is maroon with nine points; Bahrain is red with five."
+      }
+    ]
+  },
+  "RE": {
+    "region": "Africa",
+    "alpha3": "REU",
+    "capital": "Saint-Denis",
+    "aliases": [
+      "Reunion"
+    ],
+    "lookalikes": []
+  },
+  "RO": {
+    "region": "Europe",
+    "alpha3": "ROU",
+    "capital": "Bucharest",
+    "aliases": [
+      "România"
+    ],
+    "lookalikes": [
+      {
+        "code": "TD",
+        "note": "Almost identical. Chad's blue is darker."
+      }
+    ]
+  },
+  "RS": {
+    "region": "Europe",
+    "alpha3": "SRB",
+    "capital": "Belgrade",
+    "aliases": [
+      "Srbija"
+    ],
+    "lookalikes": []
+  },
+  "RU": {
+    "region": "Europe",
+    "alpha3": "RUS",
+    "capital": "Moscow",
+    "aliases": [
+      "Russia",
+      "Rossiya"
+    ],
+    "lookalikes": [
+      {
+        "code": "SI",
+        "note": "Russia has no coat of arms."
+      },
+      {
+        "code": "SK",
+        "note": "Russia has no coat of arms."
+      }
+    ]
+  },
+  "RW": {
+    "region": "Africa",
+    "alpha3": "RWA",
+    "capital": "Kigali",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "SA": {
+    "region": "Asia",
+    "alpha3": "SAU",
+    "capital": "Riyadh",
+    "aliases": [
+      "KSA"
+    ],
+    "lookalikes": []
+  },
+  "SB": {
+    "region": "Oceania",
+    "alpha3": "SLB",
+    "capital": "Honiara",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "SC": {
+    "region": "Africa",
+    "alpha3": "SYC",
+    "capital": "Victoria",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "SD": {
+    "region": "Africa",
+    "alpha3": "SDN",
+    "capital": "Khartoum",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "SE": {
+    "region": "Europe",
+    "alpha3": "SWE",
+    "capital": "Stockholm",
+    "aliases": [
+      "Sverige"
+    ],
+    "lookalikes": []
+  },
+  "SG": {
+    "region": "Asia",
+    "alpha3": "SGP",
+    "capital": "Singapore",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "SH": {
+    "region": "Africa",
+    "alpha3": "SHN",
+    "capital": "Jamestown",
+    "aliases": [
+      "St Helena",
+      "Ascension",
+      "Tristan da Cunha"
+    ],
+    "lookalikes": []
+  },
+  "SI": {
+    "region": "Europe",
+    "alpha3": "SVN",
+    "capital": "Ljubljana",
+    "aliases": [
+      "Slovenija"
+    ],
+    "lookalikes": [
+      {
+        "code": "SK",
+        "note": "Slovakia's coat of arms is larger and sits nearer the middle."
+      },
+      {
+        "code": "RU",
+        "note": "Russia has no coat of arms."
+      }
+    ]
+  },
+  "SJ": {
+    "region": "Europe",
+    "alpha3": "SJM",
+    "capital": "Longyearbyen",
+    "aliases": [
+      "Svalbard"
+    ],
+    "lookalikes": []
+  },
+  "SK": {
+    "region": "Europe",
+    "alpha3": "SVK",
+    "capital": "Bratislava",
+    "aliases": [
+      "Slovensko"
+    ],
+    "lookalikes": [
+      {
+        "code": "SI",
+        "note": "Slovakia's coat of arms is larger and sits nearer the middle."
+      },
+      {
+        "code": "RU",
+        "note": "Russia has no coat of arms."
+      }
+    ]
+  },
+  "SL": {
+    "region": "Africa",
+    "alpha3": "SLE",
+    "capital": "Freetown",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "SM": {
+    "region": "Europe",
+    "alpha3": "SMR",
+    "capital": "San Marino",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "SN": {
+    "region": "Africa",
+    "alpha3": "SEN",
+    "capital": "Dakar",
+    "aliases": [],
+    "lookalikes": [
+      {
+        "code": "ML",
+        "note": "Senegal has a green star in the middle."
+      }
+    ]
+  },
+  "SO": {
+    "region": "Africa",
+    "alpha3": "SOM",
+    "capital": "Mogadishu",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "SR": {
+    "region": "Americas",
+    "alpha3": "SUR",
+    "capital": "Paramaribo",
+    "aliases": [
+      "Surinam"
+    ],
+    "lookalikes": []
+  },
+  "SS": {
+    "region": "Africa",
+    "alpha3": "SSD",
+    "capital": "Juba",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "ST": {
+    "region": "Africa",
+    "alpha3": "STP",
+    "capital": "São Tomé",
+    "aliases": [
+      "São Tomé and Príncipe"
+    ],
+    "lookalikes": []
+  },
+  "SV": {
+    "region": "Americas",
+    "alpha3": "SLV",
+    "capital": "San Salvador",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "SX": {
+    "region": "Americas",
+    "alpha3": "SXM",
+    "capital": "Philipsburg",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "SY": {
+    "region": "Asia",
+    "alpha3": "SYR",
+    "capital": "Damascus",
+    "aliases": [
+      "Syria"
+    ],
+    "lookalikes": []
+  },
+  "SZ": {
+    "region": "Africa",
+    "alpha3": "SWZ",
+    "capital": "Mbabane",
+    "aliases": [
+      "Swaziland"
+    ],
+    "lookalikes": []
+  },
+  "TC": {
+    "region": "Americas",
+    "alpha3": "TCA",
+    "capital": "Cockburn Town",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "TD": {
+    "region": "Africa",
+    "alpha3": "TCD",
+    "capital": "N'Djamena",
+    "aliases": [
+      "Tchad"
+    ],
+    "lookalikes": [
+      {
+        "code": "RO",
+        "note": "Almost identical. Chad's blue is darker."
+      }
+    ]
+  },
+  "TF": {
+    "region": "Antarctica",
+    "alpha3": "ATF",
+    "capital": "Port-aux-Français",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "TG": {
+    "region": "Africa",
+    "alpha3": "TGO",
+    "capital": "Lomé",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "TH": {
+    "region": "Asia",
+    "alpha3": "THA",
+    "capital": "Bangkok",
+    "aliases": [
+      "Siam"
+    ],
+    "lookalikes": []
+  },
+  "TJ": {
+    "region": "Asia",
+    "alpha3": "TJK",
+    "capital": "Dushanbe",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "TK": {
+    "region": "Oceania",
+    "alpha3": "TKL",
+    "capital": "",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "TL": {
+    "region": "Asia",
+    "alpha3": "TLS",
+    "capital": "Dili",
+    "aliases": [
+      "East Timor"
+    ],
+    "lookalikes": []
+  },
+  "TM": {
+    "region": "Asia",
+    "alpha3": "TKM",
+    "capital": "Ashgabat",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "TN": {
+    "region": "Africa",
+    "alpha3": "TUN",
+    "capital": "Tunis",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "TO": {
+    "region": "Oceania",
+    "alpha3": "TON",
+    "capital": "Nukuʻalofa",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "TR": {
+    "region": "Asia",
+    "alpha3": "TUR",
+    "capital": "Ankara",
+    "aliases": [
+      "Turkey",
+      "Turkiye"
+    ],
+    "lookalikes": []
+  },
+  "TT": {
+    "region": "Americas",
+    "alpha3": "TTO",
+    "capital": "Port of Spain",
+    "aliases": [
+      "Trinidad"
+    ],
+    "lookalikes": []
+  },
+  "TV": {
+    "region": "Oceania",
+    "alpha3": "TUV",
+    "capital": "Funafuti",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "TW": {
+    "region": "Asia",
+    "alpha3": "TWN",
+    "capital": "Taipei",
+    "aliases": [
+      "Formosa"
+    ],
+    "lookalikes": []
+  },
+  "TZ": {
+    "region": "Africa",
+    "alpha3": "TZA",
+    "capital": "Dodoma",
+    "aliases": [
+      "Tanzania"
+    ],
+    "lookalikes": []
+  },
+  "UA": {
+    "region": "Europe",
+    "alpha3": "UKR",
+    "capital": "Kyiv",
+    "aliases": [
+      "Kiev"
+    ],
+    "lookalikes": []
+  },
+  "UG": {
+    "region": "Africa",
+    "alpha3": "UGA",
+    "capital": "Kampala",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "UM": {
+    "region": "Oceania",
+    "alpha3": "UMI",
+    "capital": "",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "US": {
+    "region": "Americas",
+    "alpha3": "USA",
+    "capital": "Washington, D.C.",
+    "aliases": [
+      "USA",
+      "America",
+      "United States of America"
+    ],
+    "lookalikes": []
+  },
+  "UY": {
+    "region": "Americas",
+    "alpha3": "URY",
+    "capital": "Montevideo",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "UZ": {
+    "region": "Asia",
+    "alpha3": "UZB",
+    "capital": "Tashkent",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "VA": {
+    "region": "Europe",
+    "alpha3": "VAT",
+    "capital": "Vatican City",
+    "aliases": [
+      "Vatican"
+    ],
+    "lookalikes": []
+  },
+  "VC": {
+    "region": "Americas",
+    "alpha3": "VCT",
+    "capital": "Kingstown",
+    "aliases": [
+      "St Vincent"
+    ],
+    "lookalikes": []
+  },
+  "VE": {
+    "region": "Americas",
+    "alpha3": "VEN",
+    "capital": "Caracas",
+    "aliases": [
+      "Venezuela"
+    ],
+    "lookalikes": []
+  },
+  "VG": {
+    "region": "Americas",
+    "alpha3": "VGB",
+    "capital": "Road Town",
+    "aliases": [
+      "BVI"
+    ],
+    "lookalikes": []
+  },
+  "VI": {
+    "region": "Americas",
+    "alpha3": "VIR",
+    "capital": "Charlotte Amalie",
+    "aliases": [
+      "USVI"
+    ],
+    "lookalikes": []
+  },
+  "VN": {
+    "region": "Asia",
+    "alpha3": "VNM",
+    "capital": "Hanoi",
+    "aliases": [
+      "Viet Nam"
+    ],
+    "lookalikes": []
+  },
+  "VU": {
+    "region": "Oceania",
+    "alpha3": "VUT",
+    "capital": "Port Vila",
+    "aliases": [
+      "New Hebrides"
+    ],
+    "lookalikes": []
+  },
+  "WF": {
+    "region": "Oceania",
+    "alpha3": "WLF",
+    "capital": "Mata-Utu",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "WS": {
+    "region": "Oceania",
+    "alpha3": "WSM",
+    "capital": "Apia",
+    "aliases": [
+      "Western Samoa"
+    ],
+    "lookalikes": []
+  },
+  "XK": {
+    "region": "Europe",
+    "alpha3": "XKX",
+    "capital": "Pristina",
+    "aliases": [
+      "Kosova"
+    ],
+    "lookalikes": [
+      {
+        "code": "CY",
+        "note": "Cyprus is white with a copper map; Kosovo is blue with a gold map."
+      }
+    ]
+  },
+  "YE": {
+    "region": "Asia",
+    "alpha3": "YEM",
+    "capital": "Sanaa",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "YT": {
+    "region": "Africa",
+    "alpha3": "MYT",
+    "capital": "Mamoudzou",
+    "aliases": [],
+    "lookalikes": []
+  },
+  "ZA": {
+    "region": "Africa",
+    "alpha3": "ZAF",
+    "capital": "Pretoria",
+    "aliases": [
+      "RSA"
+    ],
+    "lookalikes": []
+  },
+  "ZM": {
+    "region": "Africa",
+    "alpha3": "ZMB",
+    "capital": "Lusaka",
+    "aliases": [
+      "Northern Rhodesia"
+    ],
+    "lookalikes": []
+  },
+  "ZW": {
+    "region": "Africa",
+    "alpha3": "ZWE",
+    "capital": "Harare",
+    "aliases": [
+      "Rhodesia"
+    ],
+    "lookalikes": []
+  }
+}

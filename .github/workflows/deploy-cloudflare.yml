@@ -1,0 +1,22 @@
+# Deploys the site to the Cloudflare Pages project "flagindex" (flags.jaiswal.cc) on every push to main.
+# Needs one repository secret, CLOUDFLARE_API_TOKEN, with the "Cloudflare Pages: Edit" permission.
+name: Deploy to Cloudflare Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 2ddf120de4ffa5d9d8e38c58742b7aa1
+    steps:
+      - name: Skip when the token is not set
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "::warning::Add the CLOUDFLARE_API_TOKEN secret to deploy to Cloudflare Pages."
+      - uses: actions/checkout@v4
+        if: env.CLOUDFLARE_API_TOKEN != ''
+      - name: Deploy
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: npx --yes wrangler@4 pages deploy . --project-name flagindex --branch main --commit-dirty=true

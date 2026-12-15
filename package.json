@@ -4,7 +4,10 @@
   "description": "SVG and PNG renders of all countries' flags.",
   "scripts": {
     "build-pngs": "node scripts/build-pngs.js",
-    "build-100-250-1000-pngs": "node scripts/build-pngs.js 100: && node scripts/build-pngs.js 250: && node scripts/build-pngs.js 1000:"
+    "build-100-250-1000-pngs": "node scripts/build-pngs.js 100: && node scripts/build-pngs.js 250: && node scripts/build-pngs.js 1000:",
+    "embed": "node scripts/embed-countries.js",
+    "build-pages": "node scripts/build-pages.js",
+    "check": "node scripts/check.js"
   },
   "repository": {
     "type": "git",
@@ -21,5 +24,8 @@
   "bugs": {
     "url": "https://github.com/hampusborgos/country-flags/issues"
   },
-  "homepage": "https://hampusborgos.github.io/country-flags/"
+  "homepage": "https://hampusborgos.github.io/country-flags/",
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
 }

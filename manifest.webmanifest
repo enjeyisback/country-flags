@@ -1,0 +1,14 @@
+{
+  "name": "Country flags",
+  "short_name": "Flags",
+  "description": "Every country's flag as an SVG.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3f0",
+  "theme_color": "#f6f3f0",
+  "icons": [
+    { "src": "site/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "site/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

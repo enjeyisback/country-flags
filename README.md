@@ -23,6 +23,28 @@ Also included is a JSON file that maps the ISO country code to the name of the
 country.
 
 
+## The gallery
+
+`index.html` is a gallery of every flag, live at https://flags.jaiswal.cc/. Search by name, code, capital or other names; filter by region or colour; download an SVG, a PNG or WebP at any width, or a ZIP of the flags on screen; copy an `<img>` tag, CDN link or emoji; and test yourself with the quiz. It works offline once visited.
+
+Every flag also has its own page at `flag/<code>/`, with a preview image for link sharing.
+
+`country-info.json` adds, for each code: its region, 3-letter code, capital, other names, and flags it is often confused with.
+
+After changing flags or data:
+
+    npm install
+    npm run build-pages   # regenerate flag/<code>/ pages and previews
+    npm run embed         # copy the data into index.html
+    npm run check         # what CI runs: flags, data, page and generated files must agree
+
+Pushes to `main` deploy to Cloudflare Pages once the `CLOUDFLARE_API_TOKEN` repository secret is set.
+
+You can also load a flag straight from the jsDelivr CDN:
+
+    https://cdn.jsdelivr.net/gh/enjeyisback/country-flags@main/svg/fr.svg
+
+
 ## Get the flags
 
 You can [download this repository](https://github.com/hampusborgos/country-flags/archive/refs/heads/main.zip). Or you can clone it. You can also [view all the flags here](https://hampusborgos.github.io/country-flags/).

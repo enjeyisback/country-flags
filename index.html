@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Country flags: every flag as an SVG</title>
 <meta name="description" content="Browse, search and download accurate SVG flags for every country and territory, named by ISO 3166 code.">
+<meta property="og:title" content="Country flags: every flag as an SVG">
+<meta property="og:description" content="Browse, search and download accurate SVG flags for every country and territory.">
 <script>
   (function () { var m = localStorage.getItem("flags-mode"); if (m === "dark" || m === "light") document.documentElement.dataset.mode = m; })();
 </script>
@@ -14,7 +16,9 @@
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site/gallery.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23333%22 stroke-width=%222%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M5 21V4h11l-2 4 2 4H5%22/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="site/icon-192.png">
+<link rel="apple-touch-icon" href="site/icon-192.png">
 </head>
 <body>
 
@@ -25,9 +29,9 @@
       Country flags
     </a>
     <label class="search">
-      <span class="visually-hidden">Search flags by country name or code</span>
+      <span class="visually-hidden">Search flags by name, code or capital</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" name="q" placeholder="Search by name or code" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <input id="q" type="search" name="q" placeholder="Search by name, code or capital" autocomplete="off" spellcheck="false" enterkeyhint="search">
       <kbd aria-hidden="true">/</kbd>
     </label>
     <button class="icon-btn" id="mode" type="button" aria-pressed="false" aria-label="Dark mode">
@@ -55,6 +59,29 @@
     </div>
   </div>
 
+  <div class="container filters">
+    <label class="select">
+      <span class="visually-hidden">Region</span>
+      <select id="region" name="region">
+        <option value="">All regions</option>
+        <option>Africa</option><option>Americas</option><option>Asia</option><option>Europe</option><option>Oceania</option><option>Antarctica</option>
+      </select>
+    </label>
+    <div class="swatches" role="group" aria-label="Only flags with these colours">
+      <button type="button" class="swatch" data-colour="red" aria-pressed="false" aria-label="Red" title="Red"></button>
+      <button type="button" class="swatch" data-colour="orange" aria-pressed="false" aria-label="Orange" title="Orange"></button>
+      <button type="button" class="swatch" data-colour="yellow" aria-pressed="false" aria-label="Yellow" title="Yellow"></button>
+      <button type="button" class="swatch" data-colour="green" aria-pressed="false" aria-label="Green" title="Green"></button>
+      <button type="button" class="swatch" data-colour="blue" aria-pressed="false" aria-label="Blue" title="Blue"></button>
+      <button type="button" class="swatch" data-colour="white" aria-pressed="false" aria-label="White" title="White"></button>
+      <button type="button" class="swatch" data-colour="black" aria-pressed="false" aria-label="Black" title="Black"></button>
+    </div>
+    <div class="filters__end">
+      <button class="btn btn--card" type="button" id="quiz-open">Play the quiz</button>
+      <button class="btn btn--card" type="button" id="zip">Download these as ZIP</button>
+    </div>
+  </div>
+
   <section class="desk" aria-label="Flags">
     <div class="container">
       <noscript>
@@ -65,9 +92,9 @@
       </noscript>
       <ul class="grid" id="grid"></ul>
       <div class="notice" id="empty" hidden>
-        <h2>No flag matches <span id="empty-q"></span></h2>
-        <p>Try a country’s English name or its two-letter code, such as FR or Japan.</p>
-        <button class="btn btn--card" type="button" id="clear">Clear search</button>
+        <h2>No flag matches</h2>
+        <p>Try a country’s English name, its code such as FR, or its capital. Region and colour filters narrow it further.</p>
+        <button class="btn btn--card" type="button" id="clear">Clear search and filters</button>
       </div>
     </div>
   </section>
@@ -75,7 +102,7 @@
 
 <footer class="foot">
   <div class="container">
-    <p>Flags are in the public domain. The SVG sources, the country list and the PNG build script are on <a href="https://github.com/enjeyisback/country-flags">GitHub</a>.</p>
+    <p>Flags are in the public domain. The SVG sources, the country data and the build scripts are on <a href="https://github.com/enjeyisback/country-flags">GitHub</a>.</p>
   </div>
 </footer>
 
@@ -89,21 +116,29 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
-      <dl class="facts">
-        <dt>ISO code</dt><dd class="fig" id="sheet-code"></dd>
-        <dt>File</dt><dd class="fig" id="sheet-file"></dd>
-        <dt>Proportions</dt><dd class="fig" id="sheet-ratio"></dd>
-      </dl>
+      <dl class="facts" id="facts"></dl>
       <div class="actions">
         <a class="btn btn--ink" id="dl-svg" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
           Download SVG
         </a>
-        <div class="row">
-          <button class="btn btn--card" type="button" id="dl-png">PNG, 1000px wide</button>
-          <button class="btn btn--card" type="button" id="copy-svg">Copy SVG code</button>
+        <form class="imgdl" id="imgdl">
+          <label><span class="visually-hidden">Width in pixels</span><input id="img-w" name="width" type="number" inputmode="numeric" min="16" max="4000" value="1000" list="widths" required></label>
+          <datalist id="widths"><option value="100"></option><option value="250"></option><option value="1000"></option><option value="2000"></option></datalist>
+          <label><span class="visually-hidden">Format</span><select id="img-fmt" name="format"><option value="png">PNG</option><option value="webp">WebP</option></select></label>
+          <button class="btn btn--card" type="submit" id="img-go">Download</button>
+        </form>
+        <div class="copygrid">
+          <button class="btn btn--card" type="button" data-copy="svg">Copy SVG code</button>
+          <button class="btn btn--card" type="button" data-copy="img">Copy &lt;img&gt; tag</button>
+          <button class="btn btn--card" type="button" data-copy="cdn">Copy CDN link</button>
+          <button class="btn btn--card" type="button" data-copy="emoji" id="copy-emoji">Copy emoji</button>
+          <button class="btn btn--card" type="button" data-copy="page">Copy link to this flag</button>
         </div>
-        <button class="btn btn--card" type="button" id="copy-link">Copy link to this flag</button>
+      </div>
+      <div class="look" id="look" hidden>
+        <h3>Often confused with</h3>
+        <ul id="look-list"></ul>
       </div>
       <div class="stepper">
         <button class="icon-btn" type="button" id="prev" aria-label="Previous flag">
@@ -119,26 +154,50 @@
   </div>
 </dialog>
 
+<dialog class="sheet quiz" id="quiz" aria-labelledby="quiz-title">
+  <div class="quiz__in">
+    <div class="sheet__head">
+      <h2 id="quiz-title">Whose flag is this?</h2>
+      <button class="icon-btn" type="button" id="quiz-close" aria-label="Close the quiz">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet__flag quiz__flag" id="quiz-flag"></div>
+    <div class="quiz__choices" id="quiz-choices"></div>
+    <div class="stepper">
+      <p>Streak <span class="fig" id="quiz-streak">0</span>, best <span class="fig" id="quiz-best">0</span></p>
+      <button class="btn btn--ink" type="button" id="quiz-next" disabled>Next flag</button>
+    </div>
+  </div>
+</dialog>
+
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
 <script>
-/* The page reads countries.json when it is served over http. Opened straight from disk, browsers block that read,
-   so a copy is kept here. Re-run scripts/embed-countries.js after editing countries.json. */
-const EMBEDDED = /*COUNTRIES*/{"AD":"Andorra","AE":"United Arab Emirates","AF":"Afghanistan","AG":"Antigua and Barbuda","AI":"Anguilla","AL":"Albania","AM":"Armenia","AO":"Angola","AQ":"Antarctica","AR":"Argentina","AS":"American Samoa","AT":"Austria","AU":"Australia","AW":"Aruba","AX":"Åland Islands","AZ":"Azerbaijan","BA":"Bosnia and Herzegovina","BB":"Barbados","BD":"Bangladesh","BE":"Belgium","BF":"Burkina Faso","BG":"Bulgaria","BH":"Bahrain","BI":"Burundi","BJ":"Benin","BL":"Saint Barthélemy","BM":"Bermuda","BN":"Brunei Darussalam","BO":"Bolivia, Plurinational State of","BQ":"Caribbean Netherlands","BR":"Brazil","BS":"Bahamas","BT":"Bhutan","BV":"Bouvet Island","BW":"Botswana","BY":"Belarus","BZ":"Belize","CA":"Canada","CC":"Cocos (Keeling) Islands","CD":"Congo, the Democratic Republic of the","CF":"Central African Republic","CG":"Republic of the Congo","CH":"Switzerland","CI":"Côte d'Ivoire","CK":"Cook Islands","CL":"Chile","CM":"Cameroon","CN":"China (People's Republic of China)","CO":"Colombia","CR":"Costa Rica","CU":"Cuba","CV":"Cape Verde","CW":"Curaçao","CX":"Christmas Island","CY":"Cyprus","CZ":"Czech Republic","DE":"Germany","DJ":"Djibouti","DK":"Denmark","DM":"Dominica","DO":"Dominican Republic","DZ":"Algeria","EC":"Ecuador","EE":"Estonia","EG":"Egypt","EH":"Western Sahara","ER":"Eritrea","ES":"Spain","ET":"Ethiopia","EU":"Europe","FI":"Finland","FJ":"Fiji","FK":"Falkland Islands (Malvinas)","FM":"Micronesia, Federated States of","FO":"Faroe Islands","FR":"France","GA":"Gabon","GB-ENG":"England","GB-NIR":"Northern Ireland","GB-SCT":"Scotland","GB-WLS":"Wales","GB":"United Kingdom","GD":"Grenada","GE":"Georgia","GF":"French Guiana","GG":"Guernsey","GH":"Ghana","GI":"Gibraltar","GL":"Greenland","GM":"Gambia","GN":"Guinea","GP":"Guadeloupe","GQ":"Equatorial Guinea","GR":"Greece","GS":"South Georgia and the South Sandwich Islands","GT":"Guatemala","GU":"Guam","GW":"Guinea-Bissau","GY":"Guyana","HK":"Hong Kong","HM":"Heard Island and McDonald Islands","HN":"Honduras","HR":"Croatia","HT":"Haiti","HU":"Hungary","ID":"Indonesia","IE":"Ireland","IL":"Israel","IM":"Isle of Man","IN":"India","IO":"British Indian Ocean Territory","IQ":"Iraq","IR":"Iran, Islamic Republic of","IS":"Iceland","IT":"Italy","JE":"Jersey","JM":"Jamaica","JO":"Jordan","JP":"Japan","KE":"Kenya","KG":"Kyrgyzstan","KH":"Cambodia","KI":"Kiribati","KM":"Comoros","KN":"Saint Kitts and Nevis","KP":"Korea, Democratic People's Republic of","KR":"Korea, Republic of","KW":"Kuwait","KY":"Cayman Islands","KZ":"Kazakhstan","LA":"Laos (Lao People's Democratic Republic)","LB":"Lebanon","LC":"Saint Lucia","LI":"Liechtenstein","LK":"Sri Lanka","LR":"Liberia","LS":"Lesotho","LT":"Lithuania","LU":"Luxembourg","LV":"Latvia","LY":"Libya","MA":"Morocco","MC":"Monaco","MD":"Moldova, Republic of","ME":"Montenegro","MF":"Saint Martin","MG":"Madagascar","MH":"Marshall Islands","MK":"North Macedonia","ML":"Mali","MM":"Myanmar","MN":"Mongolia","MO":"Macao","MP":"Northern Mariana Islands","MQ":"Martinique","MR":"Mauritania","MS":"Montserrat","MT":"Malta","MU":"Mauritius","MV":"Maldives","MW":"Malawi","MX":"Mexico","MY":"Malaysia","MZ":"Mozambique","NA":"Namibia","NC":"New Caledonia","NE":"Niger","NF":"Norfolk Island","NG":"Nigeria","NI":"Nicaragua","NL":"Netherlands","NO":"Norway","NP":"Nepal","NR":"Nauru","NU":"Niue","NZ":"New Zealand","OM":"Oman","PA":"Panama","PE":"Peru","PF":"French Polynesia","PG":"Papua New Guinea","PH":"Philippines","PK":"Pakistan","PL":"Poland","PM":"Saint Pierre and Miquelon","PN":"Pitcairn","PR":"Puerto Rico","PS":"Palestine","PT":"Portugal","PW":"Palau","PY":"Paraguay","QA":"Qatar","RE":"Réunion","RO":"Romania","RS":"Serbia","RU":"Russian Federation","RW":"Rwanda","SA":"Saudi Arabia","SB":"Solomon Islands","SC":"Seychelles","SD":"Sudan","SE":"Sweden","SG":"Singapore","SH":"Saint Helena, Ascension and Tristan da Cunha","SI":"Slovenia","SJ":"Svalbard and Jan Mayen Islands","SK":"Slovakia","SL":"Sierra Leone","SM":"San Marino","SN":"Senegal","SO":"Somalia","SR":"Suriname","SS":"South Sudan","ST":"Sao Tome and Principe","SV":"El Salvador","SX":"Sint Maarten (Dutch part)","SY":"Syrian Arab Republic","SZ":"Kingdom of Eswatini","TC":"Turks and Caicos Islands","TD":"Chad","TF":"French Southern Territories","TG":"Togo","TH":"Thailand","TJ":"Tajikistan","TK":"Tokelau","TL":"Timor-Leste","TM":"Turkmenistan","TN":"Tunisia","TO":"Tonga","TR":"Republic of Türkiye","TT":"Trinidad and Tobago","TV":"Tuvalu","TW":"Taiwan (Republic of China)","TZ":"Tanzania, United Republic of","UA":"Ukraine","UG":"Uganda","UM":"US Minor Outlying Islands","US":"United States","UY":"Uruguay","UZ":"Uzbekistan","VA":"Holy See (Vatican City State)","VC":"Saint Vincent and the Grenadines","VE":"Venezuela, Bolivarian Republic of","VG":"Virgin Islands, British","VI":"Virgin Islands, U.S.","VN":"Vietnam","VU":"Vanuatu","WF":"Wallis and Futuna Islands","WS":"Samoa","XK":"Kosovo","YE":"Yemen","YT":"Mayotte","ZA":"South Africa","ZM":"Zambia","ZW":"Zimbabwe"}/*END*/;
+/* Copies of countries.json and country-info.json, so the page also works when opened straight from disk.
+   Refresh with: npm run embed. The CI check fails if they drift. */
+const NAMES = /*COUNTRIES*/{"AD":"Andorra","AE":"United Arab Emirates","AF":"Afghanistan","AG":"Antigua and Barbuda","AI":"Anguilla","AL":"Albania","AM":"Armenia","AO":"Angola","AQ":"Antarctica","AR":"Argentina","AS":"American Samoa","AT":"Austria","AU":"Australia","AW":"Aruba","AX":"Åland Islands","AZ":"Azerbaijan","BA":"Bosnia and Herzegovina","BB":"Barbados","BD":"Bangladesh","BE":"Belgium","BF":"Burkina Faso","BG":"Bulgaria","BH":"Bahrain","BI":"Burundi","BJ":"Benin","BL":"Saint Barthélemy","BM":"Bermuda","BN":"Brunei Darussalam","BO":"Bolivia, Plurinational State of","BQ":"Caribbean Netherlands","BR":"Brazil","BS":"Bahamas","BT":"Bhutan","BV":"Bouvet Island","BW":"Botswana","BY":"Belarus","BZ":"Belize","CA":"Canada","CC":"Cocos (Keeling) Islands","CD":"Congo, the Democratic Republic of the","CF":"Central African Republic","CG":"Republic of the Congo","CH":"Switzerland","CI":"Côte d'Ivoire","CK":"Cook Islands","CL":"Chile","CM":"Cameroon","CN":"China (People's Republic of China)","CO":"Colombia","CR":"Costa Rica","CU":"Cuba","CV":"Cape Verde","CW":"Curaçao","CX":"Christmas Island","CY":"Cyprus","CZ":"Czech Republic","DE":"Germany","DJ":"Djibouti","DK":"Denmark","DM":"Dominica","DO":"Dominican Republic","DZ":"Algeria","EC":"Ecuador","EE":"Estonia","EG":"Egypt","EH":"Western Sahara","ER":"Eritrea","ES":"Spain","ET":"Ethiopia","EU":"Europe","FI":"Finland","FJ":"Fiji","FK":"Falkland Islands (Malvinas)","FM":"Micronesia, Federated States of","FO":"Faroe Islands","FR":"France","GA":"Gabon","GB-ENG":"England","GB-NIR":"Northern Ireland","GB-SCT":"Scotland","GB-WLS":"Wales","GB":"United Kingdom","GD":"Grenada","GE":"Georgia","GF":"French Guiana","GG":"Guernsey","GH":"Ghana","GI":"Gibraltar","GL":"Greenland","GM":"Gambia","GN":"Guinea","GP":"Guadeloupe","GQ":"Equatorial Guinea","GR":"Greece","GS":"South Georgia and the South Sandwich Islands","GT":"Guatemala","GU":"Guam","GW":"Guinea-Bissau","GY":"Guyana","HK":"Hong Kong","HM":"Heard Island and McDonald Islands","HN":"Honduras","HR":"Croatia","HT":"Haiti","HU":"Hungary","ID":"Indonesia","IE":"Ireland","IL":"Israel","IM":"Isle of Man","IN":"India","IO":"British Indian Ocean Territory","IQ":"Iraq","IR":"Iran, Islamic Republic of","IS":"Iceland","IT":"Italy","JE":"Jersey","JM":"Jamaica","JO":"Jordan","JP":"Japan","KE":"Kenya","KG":"Kyrgyzstan","KH":"Cambodia","KI":"Kiribati","KM":"Comoros","KN":"Saint Kitts and Nevis","KP":"Korea, Democratic People's Republic of","KR":"Korea, Republic of","KW":"Kuwait","KY":"Cayman Islands","KZ":"Kazakhstan","LA":"Laos (Lao People's Democratic Republic)","LB":"Lebanon","LC":"Saint Lucia","LI":"Liechtenstein","LK":"Sri Lanka","LR":"Liberia","LS":"Lesotho","LT":"Lithuania","LU":"Luxembourg","LV":"Latvia","LY":"Libya","MA":"Morocco","MC":"Monaco","MD":"Moldova, Republic of","ME":"Montenegro","MF":"Saint Martin","MG":"Madagascar","MH":"Marshall Islands","MK":"North Macedonia","ML":"Mali","MM":"Myanmar","MN":"Mongolia","MO":"Macao","MP":"Northern Mariana Islands","MQ":"Martinique","MR":"Mauritania","MS":"Montserrat","MT":"Malta","MU":"Mauritius","MV":"Maldives","MW":"Malawi","MX":"Mexico","MY":"Malaysia","MZ":"Mozambique","NA":"Namibia","NC":"New Caledonia","NE":"Niger","NF":"Norfolk Island","NG":"Nigeria","NI":"Nicaragua","NL":"Netherlands","NO":"Norway","NP":"Nepal","NR":"Nauru","NU":"Niue","NZ":"New Zealand","OM":"Oman","PA":"Panama","PE":"Peru","PF":"French Polynesia","PG":"Papua New Guinea","PH":"Philippines","PK":"Pakistan","PL":"Poland","PM":"Saint Pierre and Miquelon","PN":"Pitcairn","PR":"Puerto Rico","PS":"Palestine","PT":"Portugal","PW":"Palau","PY":"Paraguay","QA":"Qatar","RE":"Réunion","RO":"Romania","RS":"Serbia","RU":"Russian Federation","RW":"Rwanda","SA":"Saudi Arabia","SB":"Solomon Islands","SC":"Seychelles","SD":"Sudan","SE":"Sweden","SG":"Singapore","SH":"Saint Helena, Ascension and Tristan da Cunha","SI":"Slovenia","SJ":"Svalbard and Jan Mayen Islands","SK":"Slovakia","SL":"Sierra Leone","SM":"San Marino","SN":"Senegal","SO":"Somalia","SR":"Suriname","SS":"South Sudan","ST":"Sao Tome and Principe","SV":"El Salvador","SX":"Sint Maarten (Dutch part)","SY":"Syrian Arab Republic","SZ":"Kingdom of Eswatini","TC":"Turks and Caicos Islands","TD":"Chad","TF":"French Southern Territories","TG":"Togo","TH":"Thailand","TJ":"Tajikistan","TK":"Tokelau","TL":"Timor-Leste","TM":"Turkmenistan","TN":"Tunisia","TO":"Tonga","TR":"Republic of Türkiye","TT":"Trinidad and Tobago","TV":"Tuvalu","TW":"Taiwan (Republic of China)","TZ":"Tanzania, United Republic of","UA":"Ukraine","UG":"Uganda","UM":"US Minor Outlying Islands","US":"United States","UY":"Uruguay","UZ":"Uzbekistan","VA":"Holy See (Vatican City State)","VC":"Saint Vincent and the Grenadines","VE":"Venezuela, Bolivarian Republic of","VG":"Virgin Islands, British","VI":"Virgin Islands, U.S.","VN":"Vietnam","VU":"Vanuatu","WF":"Wallis and Futuna Islands","WS":"Samoa","XK":"Kosovo","YE":"Yemen","YT":"Mayotte","ZA":"South Africa","ZM":"Zambia","ZW":"Zimbabwe"}/*END*/;
+const INFO = /*INFO*/{"AD":{"region":"Europe","alpha3":"AND","capital":"Andorra la Vella","aliases":[],"lookalikes":[]},"AE":{"region":"Asia","alpha3":"ARE","capital":"Abu Dhabi","aliases":["UAE","Emirates"],"lookalikes":[]},"AF":{"region":"Asia","alpha3":"AFG","capital":"Kabul","aliases":[],"lookalikes":[]},"AG":{"region":"Americas","alpha3":"ATG","capital":"St. John's","aliases":["Antigua"],"lookalikes":[]},"AI":{"region":"Americas","alpha3":"AIA","capital":"The Valley","aliases":[],"lookalikes":[]},"AL":{"region":"Europe","alpha3":"ALB","capital":"Tirana","aliases":[],"lookalikes":[]},"AM":{"region":"Asia","alpha3":"ARM","capital":"Yerevan","aliases":[],"lookalikes":[]},"AO":{"region":"Africa","alpha3":"AGO","capital":"Luanda","aliases":[],"lookalikes":[]},"AQ":{"region":"Antarctica","alpha3":"ATA","capital":"","aliases":[],"lookalikes":[]},"AR":{"region":"Americas","alpha3":"ARG","capital":"Buenos Aires","aliases":[],"lookalikes":[]},"AS":{"region":"Oceania","alpha3":"ASM","capital":"Pago Pago","aliases":[],"lookalikes":[]},"AT":{"region":"Europe","alpha3":"AUT","capital":"Vienna","aliases":[],"lookalikes":[{"code":"LV","note":"Latvia's red is darker and its white stripe narrower."}]},"AU":{"region":"Oceania","alpha3":"AUS","capital":"Canberra","aliases":[],"lookalikes":[{"code":"NZ","note":"New Zealand has four red stars; Australia has six white ones."}]},"AW":{"region":"Americas","alpha3":"ABW","capital":"Oranjestad","aliases":[],"lookalikes":[]},"AX":{"region":"Europe","alpha3":"ALA","capital":"Mariehamn","aliases":["Aland"],"lookalikes":[]},"AZ":{"region":"Asia","alpha3":"AZE","capital":"Baku","aliases":[],"lookalikes":[]},"BA":{"region":"Europe","alpha3":"BIH","capital":"Sarajevo","aliases":["Bosnia"],"lookalikes":[]},"BB":{"region":"Americas","alpha3":"BRB","capital":"Bridgetown","aliases":[],"lookalikes":[]},"BD":{"region":"Asia","alpha3":"BGD","capital":"Dhaka","aliases":[],"lookalikes":[{"code":"JP","note":"Bangladesh is a red disc on green, set towards the pole."}]},"BE":{"region":"Europe","alpha3":"BEL","capital":"Brussels","aliases":[],"lookalikes":[]},"BF":{"region":"Africa","alpha3":"BFA","capital":"Ouagadougou","aliases":["Upper Volta"],"lookalikes":[]},"BG":{"region":"Europe","alpha3":"BGR","capital":"Sofia","aliases":[],"lookalikes":[]},"BH":{"region":"Asia","alpha3":"BHR","capital":"Manama","aliases":[],"lookalikes":[{"code":"QA","note":"Qatar is maroon with nine points; Bahrain is red with five."}]},"BI":{"region":"Africa","alpha3":"BDI","capital":"Gitega","aliases":[],"lookalikes":[]},"BJ":{"region":"Africa","alpha3":"BEN","capital":"Porto-Novo","aliases":["Dahomey"],"lookalikes":[]},"BL":{"region":"Americas","alpha3":"BLM","capital":"Gustavia","aliases":["St Barts","Saint Barthelemy"],"lookalikes":[]},"BM":{"region":"Americas","alpha3":"BMU","capital":"Hamilton","aliases":[],"lookalikes":[]},"BN":{"region":"Asia","alpha3":"BRN","capital":"Bandar Seri Begawan","aliases":["Brunei"],"lookalikes":[]},"BO":{"region":"Americas","alpha3":"BOL","capital":"Sucre","aliases":["Bolivia"],"lookalikes":[]},"BQ":{"region":"Americas","alpha3":"BES","capital":"Kralendijk","aliases":["Bonaire","Sint Eustatius","Saba"],"lookalikes":[]},"BR":{"region":"Americas","alpha3":"BRA","capital":"Brasília","aliases":["Brasil"],"lookalikes":[]},"BS":{"region":"Americas","alpha3":"BHS","capital":"Nassau","aliases":["The Bahamas"],"lookalikes":[]},"BT":{"region":"Asia","alpha3":"BTN","capital":"Thimphu","aliases":[],"lookalikes":[]},"BV":{"region":"Antarctica","alpha3":"BVT","capital":"","aliases":[],"lookalikes":[]},"BW":{"region":"Africa","alpha3":"BWA","capital":"Gaborone","aliases":[],"lookalikes":[]},"BY":{"region":"Europe","alpha3":"BLR","capital":"Minsk","aliases":["Belarus","Byelorussia"],"lookalikes":[]},"BZ":{"region":"Americas","alpha3":"BLZ","capital":"Belmopan","aliases":[],"lookalikes":[]},"CA":{"region":"Americas","alpha3":"CAN","capital":"Ottawa","aliases":[],"lookalikes":[]},"CC":{"region":"Oceania","alpha3":"CCK","capital":"West Island","aliases":["Keeling Islands"],"lookalikes":[]},"CD":{"region":"Africa","alpha3":"COD","capital":"Kinshasa","aliases":["DR Congo","DRC","Congo-Kinshasa","Zaire"],"lookalikes":[]},"CF":{"region":"Africa","alpha3":"CAF","capital":"Bangui","aliases":["CAR"],"lookalikes":[]},"CG":{"region":"Africa","alpha3":"COG","capital":"Brazzaville","aliases":["Congo-Brazzaville"],"lookalikes":[]},"CH":{"region":"Europe","alpha3":"CHE","capital":"Bern","aliases":["Swiss","Suisse","Schweiz"],"lookalikes":[]},"CI":{"region":"Africa","alpha3":"CIV","capital":"Yamoussoukro","aliases":["Ivory Coast"],"lookalikes":[{"code":"IE","note":"Ireland has green at the pole side; Côte d'Ivoire has orange there."}]},"CK":{"region":"Oceania","alpha3":"COK","capital":"Avarua","aliases":[],"lookalikes":[]},"CL":{"region":"Americas","alpha3":"CHL","capital":"Santiago","aliases":[],"lookalikes":[]},"CM":{"region":"Africa","alpha3":"CMR","capital":"Yaoundé","aliases":[],"lookalikes":[]},"CN":{"region":"Asia","alpha3":"CHN","capital":"Beijing","aliases":["PRC"],"lookalikes":[]},"CO":{"region":"Americas","alpha3":"COL","capital":"Bogotá","aliases":[],"lookalikes":[{"code":"EC","note":"Ecuador has a coat of arms in the middle; Colombia has none."}]},"CR":{"region":"Americas","alpha3":"CRI","capital":"San José","aliases":[],"lookalikes":[]},"CU":{"region":"Americas","alpha3":"CUB","capital":"Havana","aliases":[],"lookalikes":[]},"CV":{"region":"Africa","alpha3":"CPV","capital":"Praia","aliases":["Cabo Verde"],"lookalikes":[]},"CW":{"region":"Americas","alpha3":"CUW","capital":"Willemstad","aliases":["Curacao"],"lookalikes":[]},"CX":{"region":"Oceania","alpha3":"CXR","capital":"Flying Fish Cove","aliases":[],"lookalikes":[]},"CY":{"region":"Europe","alpha3":"CYP","capital":"Nicosia","aliases":[],"lookalikes":[{"code":"XK","note":"Cyprus is white with a copper map; Kosovo is blue with a gold map."}]},"CZ":{"region":"Europe","alpha3":"CZE","capital":"Prague","aliases":["Czechia"],"lookalikes":[]},"DE":{"region":"Europe","alpha3":"DEU","capital":"Berlin","aliases":["Deutschland"],"lookalikes":[]},"DJ":{"region":"Africa","alpha3":"DJI","capital":"Djibouti","aliases":[],"lookalikes":[]},"DK":{"region":"Europe","alpha3":"DNK","capital":"Copenhagen","aliases":["Danmark"],"lookalikes":[]},"DM":{"region":"Americas","alpha3":"DMA","capital":"Roseau","aliases":[],"lookalikes":[]},"DO":{"region":"Americas","alpha3":"DOM","capital":"Santo Domingo","aliases":[],"lookalikes":[]},"DZ":{"region":"Africa","alpha3":"DZA","capital":"Algiers","aliases":[],"lookalikes":[]},"EC":{"region":"Americas","alpha3":"ECU","capital":"Quito","aliases":[],"lookalikes":[{"code":"CO","note":"Ecuador has a coat of arms in the middle; Colombia has none."}]},"EE":{"region":"Europe","alpha3":"EST","capital":"Tallinn","aliases":[],"lookalikes":[]},"EG":{"region":"Africa","alpha3":"EGY","capital":"Cairo","aliases":[],"lookalikes":[]},"EH":{"region":"Africa","alpha3":"ESH","capital":"Laayoune","aliases":["Sahrawi"],"lookalikes":[]},"ER":{"region":"Africa","alpha3":"ERI","capital":"Asmara","aliases":[],"lookalikes":[]},"ES":{"region":"Europe","alpha3":"ESP","capital":"Madrid","aliases":["España","Espana"],"lookalikes":[]},"ET":{"region":"Africa","alpha3":"ETH","capital":"Addis Ababa","aliases":[],"lookalikes":[]},"EU":{"region":"Europe","alpha3":"","capital":"","aliases":["European Union"],"lookalikes":[]},"FI":{"region":"Europe","alpha3":"FIN","capital":"Helsinki","aliases":["Suomi"],"lookalikes":[]},"FJ":{"region":"Oceania","alpha3":"FJI","capital":"Suva","aliases":[],"lookalikes":[]},"FK":{"region":"Americas","alpha3":"FLK","capital":"Stanley","aliases":["Malvinas"],"lookalikes":[]},"FM":{"region":"Oceania","alpha3":"FSM","capital":"Palikir","aliases":["Micronesia"],"lookalikes":[]},"FO":{"region":"Europe","alpha3":"FRO","capital":"Tórshavn","aliases":["Faroes"],"lookalikes":[]},"FR":{"region":"Europe","alpha3":"FRA","capital":"Paris","aliases":[],"lookalikes":[]},"GA":{"region":"Africa","alpha3":"GAB","capital":"Libreville","aliases":[],"lookalikes":[]},"GB-ENG":{"region":"Europe","alpha3":"","capital":"","aliases":[],"lookalikes":[]},"GB-NIR":{"region":"Europe","alpha3":"","capital":"","aliases":["Ulster"],"lookalikes":[]},"GB-SCT":{"region":"Europe","alpha3":"","capital":"","aliases":[],"lookalikes":[]},"GB-WLS":{"region":"Europe","alpha3":"","capital":"","aliases":["Cymru"],"lookalikes":[]},"GB":{"region":"Europe","alpha3":"GBR","capital":"London","aliases":["UK","Britain","Great Britain"],"lookalikes":[]},"GD":{"region":"Americas","alpha3":"GRD","capital":"St. George's","aliases":[],"lookalikes":[]},"GE":{"region":"Asia","alpha3":"GEO","capital":"Tbilisi","aliases":["Sakartvelo"],"lookalikes":[]},"GF":{"region":"Americas","alpha3":"GUF","capital":"Cayenne","aliases":[],"lookalikes":[]},"GG":{"region":"Europe","alpha3":"GGY","capital":"St Peter Port","aliases":[],"lookalikes":[]},"GH":{"region":"Africa","alpha3":"GHA","capital":"Accra","aliases":["Gold Coast"],"lookalikes":[]},"GI":{"region":"Europe","alpha3":"GIB","capital":"Gibraltar","aliases":[],"lookalikes":[]},"GL":{"region":"Americas","alpha3":"GRL","capital":"Nuuk","aliases":["Kalaallit Nunaat"],"lookalikes":[]},"GM":{"region":"Africa","alpha3":"GMB","capital":"Banjul","aliases":["The Gambia"],"lookalikes":[]},"GN":{"region":"Africa","alpha3":"GIN","capital":"Conakry","aliases":[],"lookalikes":[{"code":"ML","note":"Guinea runs red, yellow, green from the pole; Mali runs green, yellow, red."}]},"GP":{"region":"Americas","alpha3":"GLP","capital":"Basse-Terre","aliases":[],"lookalikes":[]},"GQ":{"region":"Africa","alpha3":"GNQ","capital":"Malabo","aliases":[],"lookalikes":[]},"GR":{"region":"Europe","alpha3":"GRC","capital":"Athens","aliases":["Hellas"],"lookalikes":[]},"GS":{"region":"Antarctica","alpha3":"SGS","capital":"King Edward Point","aliases":[],"lookalikes":[]},"GT":{"region":"Americas","alpha3":"GTM","capital":"Guatemala City","aliases":[],"lookalikes":[]},"GU":{"region":"Oceania","alpha3":"GUM","capital":"Hagåtña","aliases":[],"lookalikes":[]},"GW":{"region":"Africa","alpha3":"GNB","capital":"Bissau","aliases":[],"lookalikes":[]},"GY":{"region":"Americas","alpha3":"GUY","capital":"Georgetown","aliases":[],"lookalikes":[]},"HK":{"region":"Asia","alpha3":"HKG","capital":"","aliases":[],"lookalikes":[]},"HM":{"region":"Antarctica","alpha3":"HMD","capital":"","aliases":[],"lookalikes":[]},"HN":{"region":"Americas","alpha3":"HND","capital":"Tegucigalpa","aliases":[],"lookalikes":[{"code":"NI","note":"Honduras has five blue stars; Nicaragua has a coat of arms."}]},"HR":{"region":"Europe","alpha3":"HRV","capital":"Zagreb","aliases":["Hrvatska"],"lookalikes":[]},"HT":{"region":"Americas","alpha3":"HTI","capital":"Port-au-Prince","aliases":[],"lookalikes":[]},"HU":{"region":"Europe","alpha3":"HUN","capital":"Budapest","aliases":["Magyarország"],"lookalikes":[]},"ID":{"region":"Asia","alpha3":"IDN","capital":"Jakarta","aliases":[],"lookalikes":[{"code":"MC","note":"Same red over white. Indonesia is 2:3, Monaco 4:5."},{"code":"PL","note":"Poland is the reverse: white over red."}]},"IE":{"region":"Europe","alpha3":"IRL","capital":"Dublin","aliases":["Éire","Eire"],"lookalikes":[{"code":"CI","note":"Ireland has green at the pole side; Côte d'Ivoire has orange there."}]},"IL":{"region":"Asia","alpha3":"ISR","capital":"Jerusalem","aliases":[],"lookalikes":[]},"IM":{"region":"Europe","alpha3":"IMN","capital":"Douglas","aliases":[],"lookalikes":[]},"IN":{"region":"Asia","alpha3":"IND","capital":"New Delhi","aliases":["Bharat","Hindustan"],"lookalikes":[{"code":"NE","note":"Niger has an orange disc and is nearly square; India has a blue wheel."}]},"IO":{"region":"Africa","alpha3":"IOT","capital":"Diego Garcia","aliases":["Chagos Islands"],"lookalikes":[]},"IQ":{"region":"Asia","alpha3":"IRQ","capital":"Baghdad","aliases":[],"lookalikes":[]},"IR":{"region":"Asia","alpha3":"IRN","capital":"Tehran","aliases":["Persia"],"lookalikes":[]},"IS":{"region":"Europe","alpha3":"ISL","capital":"Reykjavík","aliases":["Ísland"],"lookalikes":[{"code":"NO","note":"Norway is a red field with a blue cross; Iceland is blue with a red cross."}]},"IT":{"region":"Europe","alpha3":"ITA","capital":"Rome","aliases":["Italia"],"lookalikes":[{"code":"MX","note":"Mexico has its coat of arms in the middle."}]},"JE":{"region":"Europe","alpha3":"JEY","capital":"St Helier","aliases":[],"lookalikes":[]},"JM":{"region":"Americas","alpha3":"JAM","capital":"Kingston","aliases":[],"lookalikes":[]},"JO":{"region":"Asia","alpha3":"JOR","capital":"Amman","aliases":[],"lookalikes":[]},"JP":{"region":"Asia","alpha3":"JPN","capital":"Tokyo","aliases":["Nippon","Nihon"],"lookalikes":[{"code":"BD","note":"Bangladesh is a red disc on green, set towards the pole."}]},"KE":{"region":"Africa","alpha3":"KEN","capital":"Nairobi","aliases":[],"lookalikes":[]},"KG":{"region":"Asia","alpha3":"KGZ","capital":"Bishkek","aliases":["Kirghizia"],"lookalikes":[]},"KH":{"region":"Asia","alpha3":"KHM","capital":"Phnom Penh","aliases":["Kampuchea"],"lookalikes":[]},"KI":{"region":"Oceania","alpha3":"KIR","capital":"South Tarawa","aliases":[],"lookalikes":[]},"KM":{"region":"Africa","alpha3":"COM","capital":"Moroni","aliases":[],"lookalikes":[]},"KN":{"region":"Americas","alpha3":"KNA","capital":"Basseterre","aliases":["St Kitts"],"lookalikes":[]},"KP":{"region":"Asia","alpha3":"PRK","capital":"Pyongyang","aliases":["North Korea","DPRK"],"lookalikes":[]},"KR":{"region":"Asia","alpha3":"KOR","capital":"Seoul","aliases":["South Korea"],"lookalikes":[]},"KW":{"region":"Asia","alpha3":"KWT","capital":"Kuwait City","aliases":[],"lookalikes":[]},"KY":{"region":"Americas","alpha3":"CYM","capital":"George Town","aliases":[],"lookalikes":[]},"KZ":{"region":"Asia","alpha3":"KAZ","capital":"Astana","aliases":[],"lookalikes":[]},"LA":{"region":"Asia","alpha3":"LAO","capital":"Vientiane","aliases":["Laos"],"lookalikes":[]},"LB":{"region":"Asia","alpha3":"LBN","capital":"Beirut","aliases":[],"lookalikes":[]},"LC":{"region":"Americas","alpha3":"LCA","capital":"Castries","aliases":["St Lucia"],"lookalikes":[]},"LI":{"region":"Europe","alpha3":"LIE","capital":"Vaduz","aliases":[],"lookalikes":[]},"LK":{"region":"Asia","alpha3":"LKA","capital":"Sri Jayawardenepura Kotte","aliases":["Ceylon"],"lookalikes":[]},"LR":{"region":"Africa","alpha3":"LBR","capital":"Monrovia","aliases":[],"lookalikes":[]},"LS":{"region":"Africa","alpha3":"LSO","capital":"Maseru","aliases":[],"lookalikes":[]},"LT":{"region":"Europe","alpha3":"LTU","capital":"Vilnius","aliases":["Lietuva"],"lookalikes":[]},"LU":{"region":"Europe","alpha3":"LUX","capital":"Luxembourg","aliases":[],"lookalikes":[{"code":"NL","note":"Luxembourg's blue is lighter and its flag is longer."}]},"LV":{"region":"Europe","alpha3":"LVA","capital":"Riga","aliases":["Latvija"],"lookalikes":[{"code":"AT","note":"Latvia's red is darker and its white stripe narrower."}]},"LY":{"region":"Africa","alpha3":"LBY","capital":"Tripoli","aliases":[],"lookalikes":[]},"MA":{"region":"Africa","alpha3":"MAR","capital":"Rabat","aliases":["Maroc"],"lookalikes":[]},"MC":{"region":"Europe","alpha3":"MCO","capital":"Monaco","aliases":[],"lookalikes":[{"code":"ID","note":"Same red over white. Indonesia is 2:3, Monaco 4:5."},{"code":"PL","note":"Poland is the reverse: white over red."}]},"MD":{"region":"Europe","alpha3":"MDA","capital":"Chișinău","aliases":["Moldova"],"lookalikes":[]},"ME":{"region":"Europe","alpha3":"MNE","capital":"Podgorica","aliases":["Crna Gora"],"lookalikes":[]},"MF":{"region":"Americas","alpha3":"MAF","capital":"Marigot","aliases":["St Martin"],"lookalikes":[]},"MG":{"region":"Africa","alpha3":"MDG","capital":"Antananarivo","aliases":[],"lookalikes":[]},"MH":{"region":"Oceania","alpha3":"MHL","capital":"Majuro","aliases":[],"lookalikes":[]},"MK":{"region":"Europe","alpha3":"MKD","capital":"Skopje","aliases":["Macedonia"],"lookalikes":[]},"ML":{"region":"Africa","alpha3":"MLI","capital":"Bamako","aliases":[],"lookalikes":[{"code":"SN","note":"Senegal has a green star in the middle."},{"code":"GN","note":"Guinea runs red, yellow, green from the pole; Mali runs green, yellow, red."}]},"MM":{"region":"Asia","alpha3":"MMR","capital":"Naypyidaw","aliases":["Burma"],"lookalikes":[]},"MN":{"region":"Asia","alpha3":"MNG","capital":"Ulaanbaatar","aliases":[],"lookalikes":[]},"MO":{"region":"Asia","alpha3":"MAC","capital":"","aliases":["Macau"],"lookalikes":[]},"MP":{"region":"Oceania","alpha3":"MNP","capital":"Saipan","aliases":[],"lookalikes":[]},"MQ":{"region":"Americas","alpha3":"MTQ","capital":"Fort-de-France","aliases":[],"lookalikes":[]},"MR":{"region":"Africa","alpha3":"MRT","capital":"Nouakchott","aliases":[],"lookalikes":[]},"MS":{"region":"Americas","alpha3":"MSR","capital":"Brades","aliases":[],"lookalikes":[]},"MT":{"region":"Europe","alpha3":"MLT","capital":"Valletta","aliases":[],"lookalikes":[]},"MU":{"region":"Africa","alpha3":"MUS","capital":"Port Louis","aliases":[],"lookalikes":[]},"MV":{"region":"Asia","alpha3":"MDV","capital":"Malé","aliases":[],"lookalikes":[]},"MW":{"region":"Africa","alpha3":"MWI","capital":"Lilongwe","aliases":["Nyasaland"],"lookalikes":[]},"MX":{"region":"Americas","alpha3":"MEX","capital":"Mexico City","aliases":["México"],"lookalikes":[{"code":"IT","note":"Mexico has its coat of arms in the middle."}]},"MY":{"region":"Asia","alpha3":"MYS","capital":"Kuala Lumpur","aliases":[],"lookalikes":[]},"MZ":{"region":"Africa","alpha3":"MOZ","capital":"Maputo","aliases":[],"lookalikes":[]},"NA":{"region":"Africa","alpha3":"NAM","capital":"Windhoek","aliases":[],"lookalikes":[]},"NC":{"region":"Oceania","alpha3":"NCL","capital":"Nouméa","aliases":[],"lookalikes":[]},"NE":{"region":"Africa","alpha3":"NER","capital":"Niamey","aliases":[],"lookalikes":[{"code":"IN","note":"Niger has an orange disc and is nearly square; India has a blue wheel."}]},"NF":{"region":"Oceania","alpha3":"NFK","capital":"Kingston","aliases":[],"lookalikes":[]},"NG":{"region":"Africa","alpha3":"NGA","capital":"Abuja","aliases":[],"lookalikes":[]},"NI":{"region":"Americas","alpha3":"NIC","capital":"Managua","aliases":[],"lookalikes":[{"code":"HN","note":"Honduras has five blue stars; Nicaragua has a coat of arms."}]},"NL":{"region":"Europe","alpha3":"NLD","capital":"Amsterdam","aliases":["Holland","Nederland"],"lookalikes":[{"code":"LU","note":"Luxembourg's blue is lighter and its flag is longer."}]},"NO":{"region":"Europe","alpha3":"NOR","capital":"Oslo","aliases":["Norge"],"lookalikes":[{"code":"IS","note":"Norway is a red field with a blue cross; Iceland is blue with a red cross."}]},"NP":{"region":"Asia","alpha3":"NPL","capital":"Kathmandu","aliases":[],"lookalikes":[]},"NR":{"region":"Oceania","alpha3":"NRU","capital":"Yaren","aliases":[],"lookalikes":[]},"NU":{"region":"Oceania","alpha3":"NIU","capital":"Alofi","aliases":[],"lookalikes":[]},"NZ":{"region":"Oceania","alpha3":"NZL","capital":"Wellington","aliases":["Aotearoa"],"lookalikes":[{"code":"AU","note":"New Zealand has four red stars; Australia has six white ones."}]},"OM":{"region":"Asia","alpha3":"OMN","capital":"Muscat","aliases":[],"lookalikes":[]},"PA":{"region":"Americas","alpha3":"PAN","capital":"Panama City","aliases":[],"lookalikes":[]},"PE":{"region":"Americas","alpha3":"PER","capital":"Lima","aliases":[],"lookalikes":[]},"PF":{"region":"Oceania","alpha3":"PYF","capital":"Papeete","aliases":["Tahiti"],"lookalikes":[]},"PG":{"region":"Oceania","alpha3":"PNG","capital":"Port Moresby","aliases":[],"lookalikes":[]},"PH":{"region":"Asia","alpha3":"PHL","capital":"Manila","aliases":["Pilipinas"],"lookalikes":[]},"PK":{"region":"Asia","alpha3":"PAK","capital":"Islamabad","aliases":[],"lookalikes":[]},"PL":{"region":"Europe","alpha3":"POL","capital":"Warsaw","aliases":["Polska"],"lookalikes":[{"code":"ID","note":"Poland is the reverse: white over red."},{"code":"MC","note":"Poland is the reverse: white over red."}]},"PM":{"region":"Americas","alpha3":"SPM","capital":"Saint-Pierre","aliases":[],"lookalikes":[]},"PN":{"region":"Oceania","alpha3":"PCN","capital":"Adamstown","aliases":["Pitcairn Islands"],"lookalikes":[]},"PR":{"region":"Americas","alpha3":"PRI","capital":"San Juan","aliases":[],"lookalikes":[]},"PS":{"region":"Asia","alpha3":"PSE","capital":"Ramallah","aliases":[],"lookalikes":[]},"PT":{"region":"Europe","alpha3":"PRT","capital":"Lisbon","aliases":[],"lookalikes":[]},"PW":{"region":"Oceania","alpha3":"PLW","capital":"Ngerulmud","aliases":[],"lookalikes":[]},"PY":{"region":"Americas","alpha3":"PRY","capital":"Asunción","aliases":[],"lookalikes":[]},"QA":{"region":"Asia","alpha3":"QAT","capital":"Doha","aliases":[],"lookalikes":[{"code":"BH","note":"Qatar is maroon with nine points; Bahrain is red with five."}]},"RE":{"region":"Africa","alpha3":"REU","capital":"Saint-Denis","aliases":["Reunion"],"lookalikes":[]},"RO":{"region":"Europe","alpha3":"ROU","capital":"Bucharest","aliases":["România"],"lookalikes":[{"code":"TD","note":"Almost identical. Chad's blue is darker."}]},"RS":{"region":"Europe","alpha3":"SRB","capital":"Belgrade","aliases":["Srbija"],"lookalikes":[]},"RU":{"region":"Europe","alpha3":"RUS","capital":"Moscow","aliases":["Russia","Rossiya"],"lookalikes":[{"code":"SI","note":"Russia has no coat of arms."},{"code":"SK","note":"Russia has no coat of arms."}]},"RW":{"region":"Africa","alpha3":"RWA","capital":"Kigali","aliases":[],"lookalikes":[]},"SA":{"region":"Asia","alpha3":"SAU","capital":"Riyadh","aliases":["KSA"],"lookalikes":[]},"SB":{"region":"Oceania","alpha3":"SLB","capital":"Honiara","aliases":[],"lookalikes":[]},"SC":{"region":"Africa","alpha3":"SYC","capital":"Victoria","aliases":[],"lookalikes":[]},"SD":{"region":"Africa","alpha3":"SDN","capital":"Khartoum","aliases":[],"lookalikes":[]},"SE":{"region":"Europe","alpha3":"SWE","capital":"Stockholm","aliases":["Sverige"],"lookalikes":[]},"SG":{"region":"Asia","alpha3":"SGP","capital":"Singapore","aliases":[],"lookalikes":[]},"SH":{"region":"Africa","alpha3":"SHN","capital":"Jamestown","aliases":["St Helena","Ascension","Tristan da Cunha"],"lookalikes":[]},"SI":{"region":"Europe","alpha3":"SVN","capital":"Ljubljana","aliases":["Slovenija"],"lookalikes":[{"code":"SK","note":"Slovakia's coat of arms is larger and sits nearer the middle."},{"code":"RU","note":"Russia has no coat of arms."}]},"SJ":{"region":"Europe","alpha3":"SJM","capital":"Longyearbyen","aliases":["Svalbard"],"lookalikes":[]},"SK":{"region":"Europe","alpha3":"SVK","capital":"Bratislava","aliases":["Slovensko"],"lookalikes":[{"code":"SI","note":"Slovakia's coat of arms is larger and sits nearer the middle."},{"code":"RU","note":"Russia has no coat of arms."}]},"SL":{"region":"Africa","alpha3":"SLE","capital":"Freetown","aliases":[],"lookalikes":[]},"SM":{"region":"Europe","alpha3":"SMR","capital":"San Marino","aliases":[],"lookalikes":[]},"SN":{"region":"Africa","alpha3":"SEN","capital":"Dakar","aliases":[],"lookalikes":[{"code":"ML","note":"Senegal has a green star in the middle."}]},"SO":{"region":"Africa","alpha3":"SOM","capital":"Mogadishu","aliases":[],"lookalikes":[]},"SR":{"region":"Americas","alpha3":"SUR","capital":"Paramaribo","aliases":["Surinam"],"lookalikes":[]},"SS":{"region":"Africa","alpha3":"SSD","capital":"Juba","aliases":[],"lookalikes":[]},"ST":{"region":"Africa","alpha3":"STP","capital":"São Tomé","aliases":["São Tomé and Príncipe"],"lookalikes":[]},"SV":{"region":"Americas","alpha3":"SLV","capital":"San Salvador","aliases":[],"lookalikes":[]},"SX":{"region":"Americas","alpha3":"SXM","capital":"Philipsburg","aliases":[],"lookalikes":[]},"SY":{"region":"Asia","alpha3":"SYR","capital":"Damascus","aliases":["Syria"],"lookalikes":[]},"SZ":{"region":"Africa","alpha3":"SWZ","capital":"Mbabane","aliases":["Swaziland"],"lookalikes":[]},"TC":{"region":"Americas","alpha3":"TCA","capital":"Cockburn Town","aliases":[],"lookalikes":[]},"TD":{"region":"Africa","alpha3":"TCD","capital":"N'Djamena","aliases":["Tchad"],"lookalikes":[{"code":"RO","note":"Almost identical. Chad's blue is darker."}]},"TF":{"region":"Antarctica","alpha3":"ATF","capital":"Port-aux-Français","aliases":[],"lookalikes":[]},"TG":{"region":"Africa","alpha3":"TGO","capital":"Lomé","aliases":[],"lookalikes":[]},"TH":{"region":"Asia","alpha3":"THA","capital":"Bangkok","aliases":["Siam"],"lookalikes":[]},"TJ":{"region":"Asia","alpha3":"TJK","capital":"Dushanbe","aliases":[],"lookalikes":[]},"TK":{"region":"Oceania","alpha3":"TKL","capital":"","aliases":[],"lookalikes":[]},"TL":{"region":"Asia","alpha3":"TLS","capital":"Dili","aliases":["East Timor"],"lookalikes":[]},"TM":{"region":"Asia","alpha3":"TKM","capital":"Ashgabat","aliases":[],"lookalikes":[]},"TN":{"region":"Africa","alpha3":"TUN","capital":"Tunis","aliases":[],"lookalikes":[]},"TO":{"region":"Oceania","alpha3":"TON","capital":"Nukuʻalofa","aliases":[],"lookalikes":[]},"TR":{"region":"Asia","alpha3":"TUR","capital":"Ankara","aliases":["Turkey","Turkiye"],"lookalikes":[]},"TT":{"region":"Americas","alpha3":"TTO","capital":"Port of Spain","aliases":["Trinidad"],"lookalikes":[]},"TV":{"region":"Oceania","alpha3":"TUV","capital":"Funafuti","aliases":[],"lookalikes":[]},"TW":{"region":"Asia","alpha3":"TWN","capital":"Taipei","aliases":["Formosa"],"lookalikes":[]},"TZ":{"region":"Africa","alpha3":"TZA","capital":"Dodoma","aliases":["Tanzania"],"lookalikes":[]},"UA":{"region":"Europe","alpha3":"UKR","capital":"Kyiv","aliases":["Kiev"],"lookalikes":[]},"UG":{"region":"Africa","alpha3":"UGA","capital":"Kampala","aliases":[],"lookalikes":[]},"UM":{"region":"Oceania","alpha3":"UMI","capital":"","aliases":[],"lookalikes":[]},"US":{"region":"Americas","alpha3":"USA","capital":"Washington, D.C.","aliases":["USA","America","United States of America"],"lookalikes":[]},"UY":{"region":"Americas","alpha3":"URY","capital":"Montevideo","aliases":[],"lookalikes":[]},"UZ":{"region":"Asia","alpha3":"UZB","capital":"Tashkent","aliases":[],"lookalikes":[]},"VA":{"region":"Europe","alpha3":"VAT","capital":"Vatican City","aliases":["Vatican"],"lookalikes":[]},"VC":{"region":"Americas","alpha3":"VCT","capital":"Kingstown","aliases":["St Vincent"],"lookalikes":[]},"VE":{"region":"Americas","alpha3":"VEN","capital":"Caracas","aliases":["Venezuela"],"lookalikes":[]},"VG":{"region":"Americas","alpha3":"VGB","capital":"Road Town","aliases":["BVI"],"lookalikes":[]},"VI":{"region":"Americas","alpha3":"VIR","capital":"Charlotte Amalie","aliases":["USVI"],"lookalikes":[]},"VN":{"region":"Asia","alpha3":"VNM","capital":"Hanoi","aliases":["Viet Nam"],"lookalikes":[]},"VU":{"region":"Oceania","alpha3":"VUT","capital":"Port Vila","aliases":["New Hebrides"],"lookalikes":[]},"WF":{"region":"Oceania","alpha3":"WLF","capital":"Mata-Utu","aliases":[],"lookalikes":[]},"WS":{"region":"Oceania","alpha3":"WSM","capital":"Apia","aliases":["Western Samoa"],"lookalikes":[]},"XK":{"region":"Europe","alpha3":"XKX","capital":"Pristina","aliases":["Kosova"],"lookalikes":[{"code":"CY","note":"Cyprus is white with a copper map; Kosovo is blue with a gold map."}]},"YE":{"region":"Asia","alpha3":"YEM","capital":"Sanaa","aliases":[],"lookalikes":[]},"YT":{"region":"Africa","alpha3":"MYT","capital":"Mamoudzou","aliases":[],"lookalikes":[]},"ZA":{"region":"Africa","alpha3":"ZAF","capital":"Pretoria","aliases":["RSA"],"lookalikes":[]},"ZM":{"region":"Africa","alpha3":"ZMB","capital":"Lusaka","aliases":["Northern Rhodesia"],"lookalikes":[]},"ZW":{"region":"Africa","alpha3":"ZWE","capital":"Harare","aliases":["Rhodesia"],"lookalikes":[]}}/*END*/;
+const CDN = "https://cdn.jsdelivr.net/gh/enjeyisback/country-flags@main/svg/";
 
 const $ = (s) => document.querySelector(s);
-const grid = $("#grid"), input = $("#q"), countEl = $("#count"), empty = $("#empty");
+const grid = $("#grid"), input = $("#q"), countEl = $("#count"), empty = $("#empty"), regionEl = $("#region");
 const sheet = $("#sheet"), toast = $("#toast");
 const fold = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const colours = new Set();
+let visible = [], sort = "name", current = null;
 
-let flags = [], visible = [], sort = "name", current = null;
+const flags = Object.entries(NAMES).map(([code, name]) => {
+  const slug = code.toLowerCase(), i = INFO[code];
+  return { code, name, slug, ...i, src: `svg/${slug}.svg`, key: fold([name, code, i.alpha3, i.capital, ...i.aliases].join(" ")) };
+});
+const bySlug = Object.fromEntries(flags.map((f) => [f.slug, f]));
 
-async function loadCountries() {
-  try {
-    const res = await fetch("countries.json", { cache: "no-cache" });
-    if (res.ok) return await res.json();
-  } catch (e) { /* opened from disk: fall back to the embedded copy */ }
-  return EMBEDDED;
+function emoji(code) {
+  const tag = { "GB-ENG": "gbeng", "GB-SCT": "gbsct", "GB-WLS": "gbwls" }[code];
+  if (tag) return "\u{1F3F4}" + [...tag].map((c) => String.fromCodePoint(0xE0000 + c.charCodeAt(0))).join("") + "\u{E007F}";
+  if (code.length !== 2) return "";
+  return [...code].map((c) => String.fromCodePoint(0x1F1A5 + c.charCodeAt(0))).join("");
 }
 
 function card(f) {
@@ -153,19 +212,23 @@ function card(f) {
 }
 
 function render() {
-  const q = fold(input.value.trim());
+  const q = fold(input.value.trim()), region = regionEl.value;
   const list = [...flags].sort(sort === "code" ? (a, b) => a.code.localeCompare(b.code) : (a, b) => a.name.localeCompare(b.name));
-  visible = list.filter((f) => !q || f.key.includes(q) || f.slug.startsWith(q));
+  visible = list.filter((f) => (!q || f.key.includes(q)) && (!region || f.region === region) &&
+    [...colours].every((c) => f.colours && f.colours.has(c)));
   const shown = new Set(visible);
   for (const f of list) { f.el.hidden = !shown.has(f); grid.appendChild(f.el); }
   empty.hidden = visible.length > 0;
-  $("#empty-q").textContent = `“${input.value.trim()}”`;
-  countEl.innerHTML = q
+  const filtered = q || region || colours.size;
+  countEl.innerHTML = filtered
     ? `<span class="fig">${visible.length}</span> of <span class="fig">${flags.length}</span> flags`
     : `<span class="fig">${flags.length}</span> flags`;
+  $("#zip").disabled = !visible.length;
   const params = new URLSearchParams();
   if (input.value.trim()) params.set("q", input.value.trim());
   if (sort !== "name") params.set("sort", sort);
+  if (region) params.set("region", region);
+  if (colours.size) params.set("colours", [...colours].join(","));
   const qs = params.toString();
   history.replaceState(history.state, "", (qs ? "?" + qs : location.pathname) + location.hash);
 }
@@ -173,6 +236,58 @@ function render() {
 function setSort(s) {
   sort = s;
   document.querySelectorAll("[data-sort]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sort === s)));
+  render();
+}
+
+/* Colour filter: each flag is drawn small and its pixels sorted into colour names, so a colour counts by area. */
+function colourName(r, g, b) {
+  const max = Math.max(r, g, b) / 255, min = Math.min(r, g, b) / 255, l = (max + min) / 2, d = max - min;
+  if (l > 0.85 && d < 0.2) return "white";
+  if (l < 0.16) return "black";
+  if (d < 0.15) return null;
+  const R = r / 255, G = g / 255, B = b / 255;
+  const h = 60 * (max === R ? ((G - B) / d + 6) % 6 : max === G ? (B - R) / d + 2 : (R - G) / d + 4);
+  if (h < 14 || h >= 330) return "red";
+  if (h < 40) return "orange";
+  if (h < 70) return "yellow";
+  if (h < 170) return "green";
+  if (h < 265) return "blue";
+  return null;
+}
+
+let colourScan = null;
+function scanColours() {
+  colourScan = colourScan || Promise.all(flags.map(async (f) => {
+    const img = new Image(); img.src = f.src; await img.decode();
+    const c = document.createElement("canvas"); c.width = 60; c.height = 40;
+    const ctx = c.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, 60, 40);
+    const px = ctx.getImageData(0, 0, 60, 40).data, counts = {};
+    let total = 0;
+    for (let i = 0; i < px.length; i += 4) {
+      if (px[i + 3] < 128) continue;
+      total++;
+      const n = colourName(px[i], px[i + 1], px[i + 2]);
+      if (n) counts[n] = (counts[n] || 0) + 1;
+    }
+    f.colours = new Set(Object.keys(counts).filter((n) => counts[n] / total >= 0.05));
+  }));
+  return colourScan;
+}
+
+async function toggleColour(btn) {
+  const c = btn.dataset.colour, on = !colours.has(c);
+  on ? colours.add(c) : colours.delete(c);
+  btn.setAttribute("aria-pressed", String(on));
+  if (colours.size && !flags[0].colours) {
+    countEl.textContent = "Reading colours…";
+    try { await scanColours(); }
+    catch (e) {
+      colourScan = null; colours.clear();
+      document.querySelectorAll(".swatch").forEach((b) => b.setAttribute("aria-pressed", "false"));
+      say("The colour filter needs the page served over http.", true);
+    }
+  }
   render();
 }
 
@@ -186,19 +301,28 @@ function ratio(w, h) {
 }
 
 function openFlag(slug) {
-  const f = flags.find((x) => x.slug === slug);
+  const f = bySlug[slug];
   if (!f) { if (sheet.open) sheet.close(); return; }
   current = f;
   const img = new Image(640, 427); $("#sheet-flag").replaceChildren(img);
-  $("#sheet-ratio").textContent = "…";
+  const facts = [["ISO code", f.code], ["3-letter code", f.alpha3], ["Capital", f.capital], ["Region", f.region],
+    ["Proportions", "…", "sheet-ratio"], ["Emoji", emoji(f.code)], ["File", f.src]].filter(([, v]) => v);
+  $("#facts").innerHTML = facts.map(([k, , id]) => `<dt>${k}</dt><dd class="fig"${id ? ` id="${id}"` : ""}></dd>`).join("");
+  $("#facts").querySelectorAll("dd").forEach((dd, i) => { dd.textContent = facts[i][1]; });
   img.onload = () => { $("#sheet-ratio").textContent = ratio(img.naturalWidth, img.naturalHeight); };
   img.onerror = () => { $("#sheet-ratio").textContent = "Image missing"; };
   img.src = f.src;
   img.alt = `Flag of ${f.name}`;
   $("#sheet-name").textContent = f.name;
-  $("#sheet-code").textContent = f.code;
-  $("#sheet-file").textContent = f.src;
   const dl = $("#dl-svg"); dl.href = f.src; dl.download = `${f.slug}.svg`;
+  $("#copy-emoji").hidden = !emoji(f.code);
+  const look = f.lookalikes.filter((l) => bySlug[l.code.toLowerCase()]);
+  $("#look").hidden = !look.length;
+  $("#look-list").innerHTML = look.map((l) => `<li><a href="#${l.code.toLowerCase()}"><img src="svg/${l.code.toLowerCase()}.svg" alt="" width="64" height="48"><span><b></b><span></span></span></a></li>`).join("");
+  $("#look-list").querySelectorAll("li").forEach((li, i) => {
+    li.querySelector("b").textContent = bySlug[look[i].code.toLowerCase()].name;
+    li.querySelector("span span").textContent = look[i].note;
+  });
   const list = visible.length ? visible : flags, i = list.indexOf(f);
   const prev = list[(i - 1 + list.length) % list.length], next = list[(i + 1) % list.length];
   $("#prev-name").textContent = prev.name; $("#prev").dataset.slug = prev.slug;
@@ -220,7 +344,21 @@ async function copy(text, done) {
   catch (e) { say("Your browser blocked the clipboard. Try again from the page.", true); }
 }
 
-$("#copy-svg").addEventListener("click", async () => {
+function save(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+const snippets = {
+  img: (f) => [`<img src="${CDN}${f.slug}.svg" alt="Flag of ${f.name}" width="60">`, "Copied the image tag"],
+  cdn: (f) => [CDN + f.slug + ".svg", "Copied the CDN link"],
+  emoji: (f) => [emoji(f.code), "Copied the emoji"],
+  page: (f) => [new URL(`flag/${f.slug}/`, location.href).href, "Copied the link"],
+};
+document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+  const kind = b.dataset.copy;
+  if (kind !== "svg") return copy(...snippets[kind](current));
   try {
     const res = await fetch(current.src);
     if (!res.ok) throw new Error(res.status);
@@ -228,34 +366,106 @@ $("#copy-svg").addEventListener("click", async () => {
   } catch (e) {
     say("Copying the code needs the page served over http. Download the SVG instead.", true);
   }
-});
+}));
 
-$("#copy-link").addEventListener("click", () => {
-  copy(new URL("#" + current.slug, location.href).href, "Copied the link");
-});
-
-$("#dl-png").addEventListener("click", () => {
-  const btn = $("#dl-png"), f = current, img = new Image();
+$("#imgdl").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const btn = $("#img-go"), f = current, w = Math.round(+$("#img-w").value), fmt = $("#img-fmt").value, img = new Image();
   btn.disabled = true;
   img.onload = () => {
     try {
-      const w = 1000, h = Math.round(w * img.naturalHeight / img.naturalWidth);
-      const c = document.createElement("canvas"); c.width = w; c.height = h;
-      c.getContext("2d").drawImage(img, 0, 0, w, h);
+      const c = document.createElement("canvas"); c.width = w; c.height = Math.round(w * img.naturalHeight / img.naturalWidth);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
       c.toBlob((blob) => {
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob); a.download = `${f.slug}-1000.png`; a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
         btn.disabled = false;
-      }, "image/png");
-    } catch (e) {
+        if (!blob) return say("Your browser could not make that image.", true);
+        save(blob, `${f.slug}-${w}.${fmt}`);
+      }, `image/${fmt}`, 0.92);
+    } catch (err) {
       btn.disabled = false;
-      say("Making a PNG needs the page served over http. Download the SVG instead.", true);
+      say("Making an image needs the page served over http. Download the SVG instead.", true);
     }
   };
   img.onerror = () => { btn.disabled = false; say("That flag's image could not be loaded.", true); };
   img.src = f.src;
 });
+
+/* A stored (uncompressed) ZIP: SVGs are text and small, and this avoids a library. */
+const CRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+const crc32 = (bytes) => { let c = ~0; for (const x of bytes) c = CRC[(c ^ x) & 255] ^ (c >>> 8); return ~c >>> 0; };
+function zip(files) {
+  const enc = new TextEncoder(), parts = [], central = [];
+  let offset = 0, centralSize = 0;
+  for (const { name, data } of files) {
+    const n = enc.encode(name), crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint32(14, crc, true);
+    h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, n.length, true);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint32(16, crc, true);
+    c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, n.length, true); c.setUint32(42, offset, true);
+    parts.push(h, n, data); central.push(c, n);
+    offset += 30 + n.length + data.length; centralSize += 46 + n.length;
+  }
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+  end.setUint32(12, centralSize, true); end.setUint32(16, offset, true);
+  return new Blob([...parts, ...central, end], { type: "application/zip" });
+}
+
+$("#zip").addEventListener("click", async () => {
+  const btn = $("#zip"), list = visible;
+  btn.disabled = true;
+  try {
+    const files = await Promise.all(list.map(async (f) => {
+      const res = await fetch(f.src);
+      if (!res.ok) throw new Error(res.status);
+      return { name: `${f.slug}.svg`, data: new Uint8Array(await res.arrayBuffer()) };
+    }));
+    save(zip(files), list.length === flags.length ? "country-flags.zip" : `country-flags-${list.length}.zip`);
+  } catch (e) {
+    say("Making a ZIP needs the page served over http.", true);
+  }
+  btn.disabled = false;
+});
+
+/* Quiz: four choices from the flags on screen, or from all flags when fewer than four are showing. */
+const quiz = $("#quiz");
+let streak = 0, best = +localStorage.getItem("flags-best") || 0;
+function quizNext() {
+  const pool = visible.length >= 4 ? visible : flags;
+  const pick = () => pool[Math.floor(Math.random() * pool.length)];
+  const answer = pick(), choices = new Set([answer]);
+  while (choices.size < 4) choices.add(pick());
+  const img = new Image(640, 427); img.src = answer.src; img.alt = "A flag to name";
+  $("#quiz-flag").replaceChildren(img);
+  $("#quiz-choices").replaceChildren(...[...choices].sort(() => Math.random() - 0.5).map((f) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn btn--card"; b.textContent = f.name;
+    b.addEventListener("click", () => {
+      const right = f === answer;
+      streak = right ? streak + 1 : 0;
+      best = Math.max(best, streak); localStorage.setItem("flags-best", best);
+      $("#quiz-choices").querySelectorAll("button").forEach((x) => {
+        x.disabled = true;
+        if (x.textContent === answer.name) x.dataset.state = "right";
+      });
+      if (!right) b.dataset.state = "wrong";
+      $("#quiz-streak").textContent = streak; $("#quiz-best").textContent = best;
+      const next = $("#quiz-next"); next.disabled = false; next.focus();
+    });
+    return b;
+  }));
+  $("#quiz-next").disabled = true;
+  $("#quiz-choices button").focus();
+}
+$("#quiz-open").addEventListener("click", () => {
+  $("#quiz-streak").textContent = streak; $("#quiz-best").textContent = best;
+  quiz.showModal(); quizNext();
+});
+$("#quiz-next").addEventListener("click", quizNext);
+$("#quiz-close").addEventListener("click", () => quiz.close());
+quiz.addEventListener("click", (e) => { if (e.target === quiz) quiz.close(); });
 
 $("#prev").addEventListener("click", (e) => { location.hash = e.currentTarget.dataset.slug; });
 $("#next").addEventListener("click", (e) => { location.hash = e.currentTarget.dataset.slug; });
@@ -268,6 +478,7 @@ sheet.addEventListener("close", () => {
   if (el) el.focus();
 });
 sheet.addEventListener("keydown", (e) => {
+  if (e.target.matches("input, select")) return;
   if (e.key === "ArrowLeft") $("#prev").click();
   if (e.key === "ArrowRight") $("#next").click();
 });
@@ -282,9 +493,15 @@ input.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && input.value) { input.value = ""; render(); }
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "/" && !sheet.open && document.activeElement !== input) { e.preventDefault(); input.focus(); }
+  if (e.key === "/" && !sheet.open && !quiz.open && document.activeElement !== input) { e.preventDefault(); input.focus(); }
 });
-$("#clear").addEventListener("click", () => { input.value = ""; render(); input.focus(); });
+regionEl.addEventListener("change", render);
+document.querySelectorAll(".swatch").forEach((b) => b.addEventListener("click", () => toggleColour(b)));
+$("#clear").addEventListener("click", () => {
+  input.value = ""; regionEl.value = ""; colours.clear();
+  document.querySelectorAll(".swatch").forEach((b) => b.setAttribute("aria-pressed", "false"));
+  render(); input.focus();
+});
 document.querySelectorAll("[data-sort]").forEach((b) => b.addEventListener("click", () => setSort(b.dataset.sort)));
 
 const modeBtn = $("#mode");
@@ -299,18 +516,17 @@ modeBtn.addEventListener("click", () => {
 });
 syncMode();
 
-(async () => {
-  const countries = await loadCountries();
-  flags = Object.entries(countries).map(([code, name]) => {
-    const slug = code.toLowerCase();
-    return { code, name, slug, src: `svg/${slug}.svg`, key: fold(name) + " " + slug };
-  });
-  flags.forEach((f) => grid.appendChild(card(f)));
-  const params = new URLSearchParams(location.search);
-  input.value = params.get("q") || "";
-  setSort(params.get("sort") === "code" ? "code" : "name");
-  if (location.hash.length > 1) openFlag(location.hash.slice(1));
-})();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");
+
+flags.forEach((f) => grid.appendChild(card(f)));
+const params = new URLSearchParams(location.search);
+input.value = params.get("q") || "";
+regionEl.value = params.get("region") || "";
+sort = params.get("sort") === "code" ? "code" : "name";
+const wanted = (params.get("colours") || "").split(",").map((c) => document.querySelector(`.swatch[data-colour="${c}"]`)).filter(Boolean);
+setSort(sort);
+wanted.forEach((b) => toggleColour(b));
+if (location.hash.length > 1) openFlag(location.hash.slice(1));
 </script>
 </body>
 </html>
