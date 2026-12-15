@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Country flags: every flag as an SVG</title>
+<meta name="description" content="Browse, search and download accurate SVG flags for every country and territory, named by ISO 3166 code.">
+<script>
+  (function () { var m = localStorage.getItem("flags-mode"); if (m === "dark" || m === "light") document.documentElement.dataset.mode = m; })();
+</script>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site/gallery.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23333%22 stroke-width=%222%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M5 21V4h11l-2 4 2 4H5%22/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="bar">
+  <div class="container bar__in">
+    <a class="wordmark" href="./" aria-label="Country flags, home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>
+      Country flags
+    </a>
+    <label class="search">
+      <span class="visually-hidden">Search flags by country name or code</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" name="q" placeholder="Search by name or code" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+    <button class="icon-btn" id="mode" type="button" aria-pressed="false" aria-label="Dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a class="icon-btn gh" href="https://github.com/enjeyisback/country-flags" aria-label="Source on GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+    </a>
+  </div>
+</header>
+
+<main>
+  <div class="container intro">
+    <div>
+      <h1>Every country’s flag, as an SVG</h1>
+      <p>Drawn to match each country’s own flag law. Pick a flag to download it.</p>
+    </div>
+    <div class="tools">
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="groove" role="group" aria-label="Sort flags">
+        <button type="button" data-sort="name" aria-pressed="true">By name</button>
+        <button type="button" data-sort="code" aria-pressed="false">By code</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="desk" aria-label="Flags">
+    <div class="container">
+      <noscript>
+        <div class="notice">
+          <h2>The gallery needs JavaScript</h2>
+          <p>Every flag is still in the <a href="svg/">svg folder</a>, named by its ISO country code.</p>
+        </div>
+      </noscript>
+      <ul class="grid" id="grid"></ul>
+      <div class="notice" id="empty" hidden>
+        <h2>No flag matches <span id="empty-q"></span></h2>
+        <p>Try a country’s English name or its two-letter code, such as FR or Japan.</p>
+        <button class="btn btn--card" type="button" id="clear">Clear search</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <p>Flags are in the public domain. The SVG sources, the country list and the PNG build script are on <a href="https://github.com/enjeyisback/country-flags">GitHub</a>.</p>
+  </div>
+</footer>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-name">
+  <div class="sheet__in">
+    <div class="sheet__flag" id="sheet-flag"></div>
+    <div class="sheet__body">
+      <div class="sheet__head">
+        <h2 id="sheet-name"></h2>
+        <button class="icon-btn" type="button" id="sheet-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <dl class="facts">
+        <dt>ISO code</dt><dd class="fig" id="sheet-code"></dd>
+        <dt>File</dt><dd class="fig" id="sheet-file"></dd>
+        <dt>Proportions</dt><dd class="fig" id="sheet-ratio"></dd>
+      </dl>
+      <div class="actions">
+        <a class="btn btn--ink" id="dl-svg" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          Download SVG
+        </a>
+        <div class="row">
+          <button class="btn btn--card" type="button" id="dl-png">PNG, 1000px wide</button>
+          <button class="btn btn--card" type="button" id="copy-svg">Copy SVG code</button>
+        </div>
+        <button class="btn btn--card" type="button" id="copy-link">Copy link to this flag</button>
+      </div>
+      <div class="stepper">
+        <button class="icon-btn" type="button" id="prev" aria-label="Previous flag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+          <span id="prev-name"></span>
+        </button>
+        <button class="icon-btn" type="button" id="next" aria-label="Next flag">
+          <span id="next-name"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+<script>
+/* The page reads countries.json when it is served over http. Opened straight from disk, browsers block that read,
+   so a copy is kept here. Re-run scripts/embed-countries.js after editing countries.json. */
+const EMBEDDED = /*COUNTRIES*/{"AD":"Andorra","AE":"United Arab Emirates","AF":"Afghanistan","AG":"Antigua and Barbuda","AI":"Anguilla","AL":"Albania","AM":"Armenia","AO":"Angola","AQ":"Antarctica","AR":"Argentina","AS":"American Samoa","AT":"Austria","AU":"Australia","AW":"Aruba","AX":"Åland Islands","AZ":"Azerbaijan","BA":"Bosnia and Herzegovina","BB":"Barbados","BD":"Bangladesh","BE":"Belgium","BF":"Burkina Faso","BG":"Bulgaria","BH":"Bahrain","BI":"Burundi","BJ":"Benin","BL":"Saint Barthélemy","BM":"Bermuda","BN":"Brunei Darussalam","BO":"Bolivia, Plurinational State of","BQ":"Caribbean Netherlands","BR":"Brazil","BS":"Bahamas","BT":"Bhutan","BV":"Bouvet Island","BW":"Botswana","BY":"Belarus","BZ":"Belize","CA":"Canada","CC":"Cocos (Keeling) Islands","CD":"Congo, the Democratic Republic of the","CF":"Central African Republic","CG":"Republic of the Congo","CH":"Switzerland","CI":"Côte d'Ivoire","CK":"Cook Islands","CL":"Chile","CM":"Cameroon","CN":"China (People's Republic of China)","CO":"Colombia","CR":"Costa Rica","CU":"Cuba","CV":"Cape Verde","CW":"Curaçao","CX":"Christmas Island","CY":"Cyprus","CZ":"Czech Republic","DE":"Germany","DJ":"Djibouti","DK":"Denmark","DM":"Dominica","DO":"Dominican Republic","DZ":"Algeria","EC":"Ecuador","EE":"Estonia","EG":"Egypt","EH":"Western Sahara","ER":"Eritrea","ES":"Spain","ET":"Ethiopia","EU":"Europe","FI":"Finland","FJ":"Fiji","FK":"Falkland Islands (Malvinas)","FM":"Micronesia, Federated States of","FO":"Faroe Islands","FR":"France","GA":"Gabon","GB-ENG":"England","GB-NIR":"Northern Ireland","GB-SCT":"Scotland","GB-WLS":"Wales","GB":"United Kingdom","GD":"Grenada","GE":"Georgia","GF":"French Guiana","GG":"Guernsey","GH":"Ghana","GI":"Gibraltar","GL":"Greenland","GM":"Gambia","GN":"Guinea","GP":"Guadeloupe","GQ":"Equatorial Guinea","GR":"Greece","GS":"South Georgia and the South Sandwich Islands","GT":"Guatemala","GU":"Guam","GW":"Guinea-Bissau","GY":"Guyana","HK":"Hong Kong","HM":"Heard Island and McDonald Islands","HN":"Honduras","HR":"Croatia","HT":"Haiti","HU":"Hungary","ID":"Indonesia","IE":"Ireland","IL":"Israel","IM":"Isle of Man","IN":"India","IO":"British Indian Ocean Territory","IQ":"Iraq","IR":"Iran, Islamic Republic of","IS":"Iceland","IT":"Italy","JE":"Jersey","JM":"Jamaica","JO":"Jordan","JP":"Japan","KE":"Kenya","KG":"Kyrgyzstan","KH":"Cambodia","KI":"Kiribati","KM":"Comoros","KN":"Saint Kitts and Nevis","KP":"Korea, Democratic People's Republic of","KR":"Korea, Republic of","KW":"Kuwait","KY":"Cayman Islands","KZ":"Kazakhstan","LA":"Laos (Lao People's Democratic Republic)","LB":"Lebanon","LC":"Saint Lucia","LI":"Liechtenstein","LK":"Sri Lanka","LR":"Liberia","LS":"Lesotho","LT":"Lithuania","LU":"Luxembourg","LV":"Latvia","LY":"Libya","MA":"Morocco","MC":"Monaco","MD":"Moldova, Republic of","ME":"Montenegro","MF":"Saint Martin","MG":"Madagascar","MH":"Marshall Islands","MK":"North Macedonia","ML":"Mali","MM":"Myanmar","MN":"Mongolia","MO":"Macao","MP":"Northern Mariana Islands","MQ":"Martinique","MR":"Mauritania","MS":"Montserrat","MT":"Malta","MU":"Mauritius","MV":"Maldives","MW":"Malawi","MX":"Mexico","MY":"Malaysia","MZ":"Mozambique","NA":"Namibia","NC":"New Caledonia","NE":"Niger","NF":"Norfolk Island","NG":"Nigeria","NI":"Nicaragua","NL":"Netherlands","NO":"Norway","NP":"Nepal","NR":"Nauru","NU":"Niue","NZ":"New Zealand","OM":"Oman","PA":"Panama","PE":"Peru","PF":"French Polynesia","PG":"Papua New Guinea","PH":"Philippines","PK":"Pakistan","PL":"Poland","PM":"Saint Pierre and Miquelon","PN":"Pitcairn","PR":"Puerto Rico","PS":"Palestine","PT":"Portugal","PW":"Palau","PY":"Paraguay","QA":"Qatar","RE":"Réunion","RO":"Romania","RS":"Serbia","RU":"Russian Federation","RW":"Rwanda","SA":"Saudi Arabia","SB":"Solomon Islands","SC":"Seychelles","SD":"Sudan","SE":"Sweden","SG":"Singapore","SH":"Saint Helena, Ascension and Tristan da Cunha","SI":"Slovenia","SJ":"Svalbard and Jan Mayen Islands","SK":"Slovakia","SL":"Sierra Leone","SM":"San Marino","SN":"Senegal","SO":"Somalia","SR":"Suriname","SS":"South Sudan","ST":"Sao Tome and Principe","SV":"El Salvador","SX":"Sint Maarten (Dutch part)","SY":"Syrian Arab Republic","SZ":"Kingdom of Eswatini","TC":"Turks and Caicos Islands","TD":"Chad","TF":"French Southern Territories","TG":"Togo","TH":"Thailand","TJ":"Tajikistan","TK":"Tokelau","TL":"Timor-Leste","TM":"Turkmenistan","TN":"Tunisia","TO":"Tonga","TR":"Republic of Türkiye","TT":"Trinidad and Tobago","TV":"Tuvalu","TW":"Taiwan (Republic of China)","TZ":"Tanzania, United Republic of","UA":"Ukraine","UG":"Uganda","UM":"US Minor Outlying Islands","US":"United States","UY":"Uruguay","UZ":"Uzbekistan","VA":"Holy See (Vatican City State)","VC":"Saint Vincent and the Grenadines","VE":"Venezuela, Bolivarian Republic of","VG":"Virgin Islands, British","VI":"Virgin Islands, U.S.","VN":"Vietnam","VU":"Vanuatu","WF":"Wallis and Futuna Islands","WS":"Samoa","XK":"Kosovo","YE":"Yemen","YT":"Mayotte","ZA":"South Africa","ZM":"Zambia","ZW":"Zimbabwe"}/*END*/;
+
+const $ = (s) => document.querySelector(s);
+const grid = $("#grid"), input = $("#q"), countEl = $("#count"), empty = $("#empty");
+const sheet = $("#sheet"), toast = $("#toast");
+const fold = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+let flags = [], visible = [], sort = "name", current = null;
+
+async function loadCountries() {
+  try {
+    const res = await fetch("countries.json", { cache: "no-cache" });
+    if (res.ok) return await res.json();
+  } catch (e) { /* opened from disk: fall back to the embedded copy */ }
+  return EMBEDDED;
+}
+
+function card(f) {
+  const li = document.createElement("li");
+  li.innerHTML = `<a class="card" href="#${f.slug}"><span class="well is-loading"><img src="${f.src}" alt="" width="320" height="240" loading="lazy" decoding="async"></span><span class="card__meta"><span class="card__name"></span><span class="card__code fig">${f.code}</span></span></a>`;
+  li.querySelector(".card__name").textContent = f.name;
+  const img = li.querySelector("img"), well = img.parentElement;
+  img.addEventListener("load", () => { img.classList.add("is-in"); well.classList.remove("is-loading"); });
+  img.addEventListener("error", () => { well.classList.remove("is-loading"); well.classList.add("is-broken"); well.textContent = "Image missing"; });
+  f.el = li;
+  return li;
+}
+
+function render() {
+  const q = fold(input.value.trim());
+  const list = [...flags].sort(sort === "code" ? (a, b) => a.code.localeCompare(b.code) : (a, b) => a.name.localeCompare(b.name));
+  visible = list.filter((f) => !q || f.key.includes(q) || f.slug.startsWith(q));
+  const shown = new Set(visible);
+  for (const f of list) { f.el.hidden = !shown.has(f); grid.appendChild(f.el); }
+  empty.hidden = visible.length > 0;
+  $("#empty-q").textContent = `“${input.value.trim()}”`;
+  countEl.innerHTML = q
+    ? `<span class="fig">${visible.length}</span> of <span class="fig">${flags.length}</span> flags`
+    : `<span class="fig">${flags.length}</span> flags`;
+  const params = new URLSearchParams();
+  if (input.value.trim()) params.set("q", input.value.trim());
+  if (sort !== "name") params.set("sort", sort);
+  const qs = params.toString();
+  history.replaceState(history.state, "", (qs ? "?" + qs : location.pathname) + location.hash);
+}
+
+function setSort(s) {
+  sort = s;
+  document.querySelectorAll("[data-sort]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sort === s)));
+  render();
+}
+
+function ratio(w, h) {
+  if (!w || !h) return "Unknown";
+  for (let d = 1; d <= 40; d++) {
+    const n = Math.round((w / h) * d);
+    if (Math.abs(n / d - w / h) < 0.004) return `${d}:${n}`;
+  }
+  return `1:${(w / h).toFixed(2)}`;
+}
+
+function openFlag(slug) {
+  const f = flags.find((x) => x.slug === slug);
+  if (!f) { if (sheet.open) sheet.close(); return; }
+  current = f;
+  const img = new Image(640, 427); $("#sheet-flag").replaceChildren(img);
+  $("#sheet-ratio").textContent = "…";
+  img.onload = () => { $("#sheet-ratio").textContent = ratio(img.naturalWidth, img.naturalHeight); };
+  img.onerror = () => { $("#sheet-ratio").textContent = "Image missing"; };
+  img.src = f.src;
+  img.alt = `Flag of ${f.name}`;
+  $("#sheet-name").textContent = f.name;
+  $("#sheet-code").textContent = f.code;
+  $("#sheet-file").textContent = f.src;
+  const dl = $("#dl-svg"); dl.href = f.src; dl.download = `${f.slug}.svg`;
+  const list = visible.length ? visible : flags, i = list.indexOf(f);
+  const prev = list[(i - 1 + list.length) % list.length], next = list[(i + 1) % list.length];
+  $("#prev-name").textContent = prev.name; $("#prev").dataset.slug = prev.slug;
+  $("#next-name").textContent = next.name; $("#next").dataset.slug = next.slug;
+  document.title = `${f.name}: flag SVG`;
+  if (!sheet.open) sheet.showModal();
+}
+
+function say(msg, isError) {
+  toast.textContent = msg;
+  toast.classList.toggle("is-error", !!isError);
+  toast.classList.add("is-on");
+  clearTimeout(say.t);
+  say.t = setTimeout(() => toast.classList.remove("is-on"), 2600);
+}
+
+async function copy(text, done) {
+  try { await navigator.clipboard.writeText(text); say(done); }
+  catch (e) { say("Your browser blocked the clipboard. Try again from the page.", true); }
+}
+
+$("#copy-svg").addEventListener("click", async () => {
+  try {
+    const res = await fetch(current.src);
+    if (!res.ok) throw new Error(res.status);
+    copy(await res.text(), `Copied the SVG code for ${current.name}`);
+  } catch (e) {
+    say("Copying the code needs the page served over http. Download the SVG instead.", true);
+  }
+});
+
+$("#copy-link").addEventListener("click", () => {
+  copy(new URL("#" + current.slug, location.href).href, "Copied the link");
+});
+
+$("#dl-png").addEventListener("click", () => {
+  const btn = $("#dl-png"), f = current, img = new Image();
+  btn.disabled = true;
+  img.onload = () => {
+    try {
+      const w = 1000, h = Math.round(w * img.naturalHeight / img.naturalWidth);
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      c.getContext("2d").drawImage(img, 0, 0, w, h);
+      c.toBlob((blob) => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = `${f.slug}-1000.png`; a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        btn.disabled = false;
+      }, "image/png");
+    } catch (e) {
+      btn.disabled = false;
+      say("Making a PNG needs the page served over http. Download the SVG instead.", true);
+    }
+  };
+  img.onerror = () => { btn.disabled = false; say("That flag's image could not be loaded.", true); };
+  img.src = f.src;
+});
+
+$("#prev").addEventListener("click", (e) => { location.hash = e.currentTarget.dataset.slug; });
+$("#next").addEventListener("click", (e) => { location.hash = e.currentTarget.dataset.slug; });
+$("#sheet-close").addEventListener("click", () => sheet.close());
+sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
+sheet.addEventListener("close", () => {
+  document.title = "Country flags: every flag as an SVG";
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  const el = current && current.el.querySelector(".card");
+  if (el) el.focus();
+});
+sheet.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft") $("#prev").click();
+  if (e.key === "ArrowRight") $("#next").click();
+});
+window.addEventListener("hashchange", () => {
+  const slug = location.hash.slice(1);
+  if (slug) openFlag(slug); else if (sheet.open) sheet.close();
+});
+
+input.addEventListener("input", render);
+input.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && visible.length) location.hash = visible[0].slug;
+  if (e.key === "Escape" && input.value) { input.value = ""; render(); }
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && !sheet.open && document.activeElement !== input) { e.preventDefault(); input.focus(); }
+});
+$("#clear").addEventListener("click", () => { input.value = ""; render(); input.focus(); });
+document.querySelectorAll("[data-sort]").forEach((b) => b.addEventListener("click", () => setSort(b.dataset.sort)));
+
+const modeBtn = $("#mode");
+const isDark = () => document.documentElement.dataset.mode === "dark" ||
+  (!document.documentElement.dataset.mode && matchMedia("(prefers-color-scheme: dark)").matches);
+const syncMode = () => { const d = isDark(); modeBtn.setAttribute("aria-pressed", String(d)); modeBtn.setAttribute("aria-label", d ? "Light mode" : "Dark mode"); };
+modeBtn.addEventListener("click", () => {
+  const next = isDark() ? "light" : "dark";
+  document.documentElement.dataset.mode = next;
+  localStorage.setItem("flags-mode", next);
+  syncMode();
+});
+syncMode();
+
+(async () => {
+  const countries = await loadCountries();
+  flags = Object.entries(countries).map(([code, name]) => {
+    const slug = code.toLowerCase();
+    return { code, name, slug, src: `svg/${slug}.svg`, key: fold(name) + " " + slug };
+  });
+  flags.forEach((f) => grid.appendChild(card(f)));
+  const params = new URLSearchParams(location.search);
+  input.value = params.get("q") || "";
+  setSort(params.get("sort") === "code" ? "code" : "name");
+  if (location.hash.length > 1) openFlag(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
